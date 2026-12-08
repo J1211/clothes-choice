@@ -1,23 +1,1375 @@
 {
-  "updated_at": "2026-12-07 17:08 (UTC+8)",
+  "updated_at": "2026-12-12 23:09 (UTC+8)",
   "weather": {
-    "today_min": 11.6,
-    "today_max": 22.6,
-    "week_min": 4.8,
-    "week_max": 22.6,
-    "rain_max": 98,
-    "summary": "今日 11.6~22.6℃（本周 4.8~22.6℃），最高降水概率 98%",
-    "dress_hint": "温和舒适（适合长袖衬衫/卫衣/薄外套单穿）"
+    "today_min": 8.2,
+    "today_max": 12.4,
+    "week_min": 1.9,
+    "week_max": 13.4,
+    "rain_max": 100,
+    "summary": "今日 8.2~12.4℃（本周 1.9~13.4℃），最高降水概率 100%",
+    "dress_hint": "凉爽微风（适合风衣/夹克/薄针织配长裤）"
   },
   "fx": {
-    "USD_CNY": 6.674023,
-    "HKD_CNY": 0.852
+    "USD_CNY": 6.692041,
+    "HKD_CNY": 0.8546
   },
   "models_used": [
+    "gemini-3.8-flash",
     "gemini-4-hydrogen"
   ],
-  "total_count": 127,
+  "total_count": 175,
   "items": [
+    {
+      "id": "ae6657c5c677",
+      "brand": "Salomon",
+      "category": "精选鞋履",
+      "title": "Salomon XT-6 - Black Coffee / French Roast / Vanilla Ice",
+      "price_cny": 1205,
+      "price_note": "≈¥1205 ($180)",
+      "material_raw": "XT-6 silhouette Mesh upper Padded collar Abrasion-resistant TPU overlays Rubberized toecap Salomon patch on the tongue Reflective detailing on the lateral sides quickLACE™ with toggle and lace pocket EndoFit™ internal sl",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/SLL47866100-Front_337c96ee-10c8-48d2-b733-521410fd73ef.jpg?v=1760645172",
+      "model_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/SLL47866100-Back_79e29b00-4100-4ab0-ab93-3c81cde00781.jpg?v=1760645172",
+      "url": "https://kith.com/products/sll47866100",
+      "is_shoe": true,
+      "title_cn": "Salomon XT-6 咖啡棕拼接越野跑鞋",
+      "score": 8.5,
+      "style_tags": [
+        "都市机能",
+        "复古运动"
+      ],
+      "metric_tags": [
+        "防水耐造",
+        "上海适穿"
+      ],
+      "material_note": "高强度网布搭配耐磨TPU贴膜与橡胶鞋头，配备quickLACE快穿系统，做工扎实耐造。",
+      "visual_note": "经典XT-6修长鞋楦，黑咖啡棕与香草白撞色层次分明，兼具山系机能与Clean Fit百搭度。",
+      "shanghai_advice": "上海本周阴雨湿冷，耐磨鞋面应对小雨无压力，建议搭配深色机能长裤与冲锋衣。",
+      "ai_model": "gemini-4-hydrogen",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "e89d561a2bff",
+      "brand": "Nike",
+      "category": "精选鞋履",
+      "title": "Nike x Gyakusou Air Zoom Alphafly Next% 4 - Sail / University Red / Sequoia",
+      "price_cny": 1840,
+      "price_note": "≈¥1840 ($275)",
+      "material_raw": "Nike x Gyakusou Air Zoom Alphafly Next% 4 silhouette AtomKnit upper Slightly padded collar Swoosh on the toe box Embroidered Gyakusou branding on the tongue Ribbed sawtooth laces Heel pull with branding nikeracing Gyakus",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/AURORA_IZ1246-100_PHSRH000-2000.jpg?v=1796937648",
+      "model_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/AURORA_IZ1246-100_PHCFH001-2000.jpg?v=1796937648",
+      "url": "https://kith.com/products/nikiz1246-100",
+      "is_shoe": true,
+      "title_cn": "Nike x Gyakusou 联名马拉松竞速跑鞋",
+      "score": 8.1,
+      "style_tags": [
+        "都市机能",
+        "复古运动"
+      ],
+      "metric_tags": [],
+      "material_note": "AtomKnit轻量化编织鞋面搭配ZoomX中底与前掌气垫，顶级竞速科技支撑1840元定价。",
+      "visual_note": "厚底流线型鞋身极具视觉冲击力，米白鞋面点缀泼墨与红气垫，联名辨识度极高但日常较难驾驭。",
+      "shanghai_advice": "上海本周降水概率极高，编织网面极易进水且不耐脏，建议晴天干爽路面或室内健身穿着。",
+      "ai_model": "gemini-4-hydrogen",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "605929ca876e",
+      "brand": "Salomon",
+      "category": "精选鞋履",
+      "title": "Salomon XT-6 GTX - Sea Foam / Green Milieu / Black",
+      "price_cny": 1338,
+      "price_note": "≈¥1338 ($200)",
+      "material_raw": "XT-6 GTX silhouette Synthetic and textile upper Padded collar Metal and nylon eyelets GORE-TEX branding on the toe S logo patch and Salomon nylon stripe on the tongue Salomon and XT-6 GORE-TEX branding on the heel counte",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/image_10_b345b066-999f-43c9-98cd-4363f504916b.jpg?v=1788962106",
+      "model_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/image_12_0df543fe-4da8-4f3e-9d8c-c25ef5ef47d1.jpg?v=1788962106",
+      "url": "https://kith.com/products/sall49306800",
+      "is_shoe": true,
+      "title_cn": "Salomon XT-6 GTX 海沫绿机能鞋",
+      "score": 8.6,
+      "style_tags": [
+        "都市机能",
+        "复古运动"
+      ],
+      "metric_tags": [
+        "上海适穿",
+        "防水耐造"
+      ],
+      "material_note": "搭载GORE-TEX防水膜与合成织物鞋面，配合标志性ACS底盘与防滑大底，机能用料扎实。",
+      "visual_note": "海沫绿与黑色框架形成高级撞色，流线型越野鞋楦利落，日常机能或Clean Fit皆百搭。",
+      "shanghai_advice": "本周100%降水概率下防水刚需，8-12℃配防风夹克与宽松长裤，雨天通勤无压力。",
+      "ai_model": "gemini-4-hydrogen",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "14ea02429567",
+      "brand": "Zara",
+      "category": "外套大衣",
+      "title": "皮革修身直筒衬衫外套",
+      "price_cny": 1299,
+      "price_note": "¥1299 (官网人民币)",
+      "material_raw": "修身直筒衬衫外套，由皮革制成，采用反绒皮饰层。翻盖领口和长袖，袖子裤脚处饰有排扣。胯部饰有饰边口袋。正面采用双层拉链搭扣。",
+      "cover_img": "https://static.zara.cn/assets/public/6496/d105/783a475bb8a0/50393bc0c77a/08281762422-e1/08281762422-e1.jpg?ts=1795710483956&w=600",
+      "model_img": "https://static.zara.cn/assets/public/947c/e53d/08654e4399f7/cd829825b028/08281762422-p/08281762422-p.jpg?ts=1796045617356&w=600",
+      "url": "https://www.zara.cn/cn/zh/%E4%BF%AE%E8%BA%AB%E7%9B%B4%E7%AD%92%E7%9A%AE%E9%9D%A9%E8%A1%AC%E8%A1%AB%E5%A4%96%E5%A5%97-p08281762.html",
+      "is_shoe": false,
+      "title_cn": "Zara真皮反绒皮双拉链衬衫外套",
+      "score": 8.3,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料"
+      ],
+      "material_note": "1299元能买到真皮及反绒皮饰层工艺的外套，在同价位中材质价值比相当出色，质感上乘。",
+      "visual_note": "深邃炭蓝反绒皮自带高级哑光肌理，翻领配双头拉链设计，肩线利落，上身非常有型。",
+      "shanghai_advice": "厚度适合本周上海10℃左右气温，但本周降水概率极高，反绒皮遇水难打理，务必避雨穿着。",
+      "ai_model": "gemini-4-hydrogen",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "75f9684aa435",
+      "brand": "Zara",
+      "category": "休闲裤装",
+      "title": "棉混纺直筒牛仔裤",
+      "price_cny": 799,
+      "price_note": "¥799 (官网人民币)",
+      "material_raw": "棉与10%山羊绒混纺牛仔面料制成的直筒牛仔裤。无预洗工艺，使其在初次穿着时呈现硬质外观，这种刚性会随着服装的穿着使用而逐渐减弱。裤腿从臀部到脚踝呈直线型，剪裁既不紧身也不宽松。中腰。硬质面料。 五口袋。正面纽扣搭扣。 Origins特别系列。",
+      "cover_img": "https://static.zara.cn/assets/public/713a/6306/10224a68b096/766d71ce4bba/08062363405-e1/08062363405-e1.jpg?ts=1795443302621&w=600",
+      "model_img": "https://static.zara.cn/assets/public/af32/8e7e/82f54d73b743/4cc835a2954c/08062363405-p/08062363405-p.jpg?ts=1796050076251&w=600",
+      "url": "https://www.zara.cn/cn/zh/%E6%A3%89%E6%B7%B7%E7%BA%BA%E7%9B%B4%E7%AD%92%E7%89%9B%E4%BB%94%E8%A3%A4-p08062363.html",
+      "is_shoe": false,
+      "title_cn": "Zara Origins棉羊绒混纺直筒牛仔裤",
+      "score": 8.4,
+      "style_tags": [
+        "极简通勤",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "799元采用棉与10%山羊绒混纺原色丹宁，无预洗工艺保留硬挺筋骨感，用料扎实。",
+      "visual_note": "深靛蓝原牛色泽高级，经典中腰直筒版型修饰腿型，五口袋极简设计Clean Fit百搭。",
+      "shanghai_advice": "硬挺牛仔裤完美契合上海本周8~12℃穿搭，但遇100%降雨需注意裤脚防泥水。",
+      "ai_model": "gemini-4-hydrogen",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "c385da7134cf",
+      "brand": "Zara",
+      "category": "外套大衣",
+      "title": "宽松版型皮革西装外套",
+      "price_cny": 1399,
+      "price_note": "¥1399 (官网人民币)",
+      "material_raw": "腰身宽松版型皮革西装外套。领口为缺口翻领，长袖（袖子）。胯部饰有翻盖口袋。细节装饰：内口袋。背部中间下摆开叉。正面搭扣采用排扣设计。",
+      "cover_img": "https://static.zara.cn/assets/public/f04c/de4d/62a0467a81fe/4bd62171644a/05388434800-e1/05388434800-e1.jpg?ts=1788880833167&w=600",
+      "model_img": "https://static.zara.cn/assets/public/4757/0014/df064d759c70/ee3034460df8/05388434800-p/05388434800-p.jpg?ts=1789382215502&w=600",
+      "url": "https://www.zara.cn/cn/zh/%E5%AE%BD%E6%9D%BE%E7%89%88%E5%9E%8B%E7%9A%AE%E9%9D%A9%E8%A5%BF%E8%A3%85%E5%A4%96%E5%A5%97-p05388434.html",
+      "is_shoe": false,
+      "title_cn": "宽松版型真皮西装外套",
+      "score": 8.1,
+      "style_tags": [
+        "松弛街头",
+        "老钱静奢"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "真皮皮革用料扎实，皮面泛有微润光泽，以1399元价位拿下大面积真皮外套性价比较高。",
+      "visual_note": "垫肩与微落肩结合的大版型设计，弱化了传统皮西装的油腻感，视觉上利落硬挺、复古时髦。",
+      "shanghai_advice": "本周湿冷微风，真皮防风性极佳，内搭修身高领羊毛衫与阔腿西裤即可兼顾温度与型格。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "32a9adb1f7ff",
+      "brand": "Zara",
+      "category": "外套大衣",
+      "title": "反绒皮皮革宽松版型西装外套",
+      "price_cny": 1599,
+      "price_note": "¥1599 (官网人民币)",
+      "material_raw": "宽松版型西装外套，皮革材质，带有反绒皮饰层。领口带缺口翻盖，长袖。胯部设有翻盖口袋。细节装饰内口袋。下摆在背部中心开叉。正面搭扣闭合。",
+      "cover_img": "https://static.zara.cn/assets/public/71d7/31b3/d8ee4de58a8c/a53fddbcdd17/08281101642-e1/08281101642-e1.jpg?ts=1792420812555&w=600",
+      "model_img": "https://static.zara.cn/assets/public/91bf/dc4e/a57b4b57bad1/0861f694af89/08281101642-p/08281101642-p.jpg?ts=1792568331426&w=600",
+      "url": "https://www.zara.cn/cn/zh/%E5%AE%BD%E6%9D%BE%E7%89%88%E5%9E%8B%E7%9A%AE%E9%9D%A9%E5%8F%8D%E7%BB%92%E7%9A%AE%E8%A5%BF%E8%A3%85%E5%A4%96%E5%A5%97-p08281101.html",
+      "is_shoe": false,
+      "title_cn": "棕色反绒真皮宽松西装外套",
+      "score": 8.4,
+      "style_tags": [
+        "老钱静奢",
+        "松弛街头"
+      ],
+      "metric_tags": [
+        "天然面料"
+      ],
+      "material_note": "高品质真皮反绒皮制作，绒面细腻且带有自然深浅肌理，1599元匹配其厚重真皮成本。",
+      "visual_note": "复古暖咖色调极具秋冬静奢氛围，平驳领配双粒扣的微阔版型垂坠有型，腔调十分醇厚。",
+      "shanghai_advice": "版型适宜内叠针织衫御寒，但反绒皮极其怕水，今日高概率降雨严禁外穿，待转晴穿搭。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-12 23:09 (UTC+8)"
+    },
+    {
+      "id": "4fc0d8f4f194",
+      "brand": "Nike",
+      "category": "精选鞋履",
+      "title": "Nike x Gyakusou Vomero Plus SP - Black / Cargo Khaki / Light Bone",
+      "price_cny": 1237,
+      "price_note": "≈¥1237 ($185)",
+      "material_raw": "Nike x Gyakusou Vomero Plus SP silhouette Engineered mesh upper Padded collar TPU eyelets Rubberized toe cap Gyakusou branding on the padded tongue and midsole Flat cotton laces Swoosh on the toe box and side panels Heel",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/AURORA_IR0121-001_PHSRH000-2000.jpg?v=1796937647",
+      "model_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/AURORA_IR0121-001_PHCFH001-2000.jpg?v=1796937647",
+      "url": "https://kith.com/products/nikir0121-001",
+      "is_shoe": true,
+      "title_cn": "Nike x Gyakusou Vomero Plus",
+      "score": 8.7,
+      "style_tags": [
+        "都市机能",
+        "复古运动"
+      ],
+      "metric_tags": [
+        "防水耐造",
+        "上海适穿"
+      ],
+      "material_note": "工程网眼鞋面搭配热熔补强与橡胶护包，泼墨厚底配比扎实，机能防护性极佳。",
+      "visual_note": "高桥盾联名流线型轮廓，全黑鞋身融入墨绿点缀与泼墨中底，低调凌厉极具辨识度。",
+      "shanghai_advice": "工程网眼透气，适合8-12度微凉天气，搭配风衣或夹克即可直接出门。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "9299e46b952f",
+      "brand": "Salomon",
+      "category": "精选鞋履",
+      "title": "Salomon x SOULGOODS SXA PRO 3D - Walnut / Dark Earth Brown",
+      "price_cny": 1070,
+      "price_note": "≈¥1070 ($160)",
+      "material_raw": "Salomon x SOULGOODS SXA PRO 3D silhouette Mesh and leather upper Hairy suede overlays Padded collar Rubberized toecap Branded mesh tongue Quick-pull lacing system 3D Advanced Chassis Traction rubber outsole Style: sall45",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/salomon_x_soulgoods_xa_pro_3d_walnut_dark_earth_lichen_1_side.jpg?v=1796937668",
+      "model_img": "https://cdn.shopify.com/s/files/1/0094/2252/files/salomon_x_soulgoods_xa_pro_3d_walnut_dark_earth_lichen_2_angle.jpg?v=1796937668",
+      "url": "https://kith.com/products/sall45471300",
+      "is_shoe": true,
+      "title_cn": "Salomon x SOULGOODS 3D 越野鞋",
+      "score": 8.4,
+      "style_tags": [
+        "复古运动",
+        "都市机能"
+      ],
+      "metric_tags": [
+        "防水耐造",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "鞋面采用网眼与头层皮结合，配以毛绒麂皮叠层，鞋底使用耐磨橡胶，整体工艺偏向功能性且用料不俗。",
+      "visual_note": "3D立体鞋楦比例协调，暗棕配深绿配色低调耐看，鞋舌与鞋头细节拼接提升层次感，日常与轻度越野皆可。",
+      "shanghai_advice": "头层皮与毛绒叠层保暖适中，适合本周上海气温，搭配长裤直接穿出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "bd5e76157172",
+      "brand": "UR",
+      "category": "衬衫卫衣",
+      "title": "Textured Button Placket Oversized Relaxed Fit Drop Shoulder Long Sleeve Cotton T-Shirt",
+      "price_cny": 334,
+      "price_note": "≈¥334 ($49)",
+      "material_raw": "A washed charcoal long-sleeve henley in textured cotton-elastane fabric offers a relaxed drape, elevating everyday casual wear with understated sophistication. SPU: UML460206 Color: Blue Material Composition: Woven from ",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UML460206LQ1_2.jpg?v=1793087608",
+      "model_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UML460206LQ1_1.jpg?v=1793087608",
+      "url": "https://global.urbanrevivo.com/products/textured-button-placket-oversized-relaxed-fit-drop-shoulder-long-sleeve-cotton-t-shirt-uml460206",
+      "is_shoe": false,
+      "title_cn": "UR 纹理宽松长袖棉质T恤",
+      "score": 8.2,
+      "style_tags": [
+        "松弛街头",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用高支棉与少量弹性纤维混纺，保持天然手感并具弹性，面料纹理细腻。",
+      "visual_note": "宽松版型配落肩设计，纹理面料增添层次感，颜色沉稳蓝色，街头休闲感强。",
+      "shanghai_advice": "高支棉长袖厚度适中，适合8-12度天气，作为内搭或单穿均适宜。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "8348a6d9838a",
+      "brand": "Uniqlo",
+      "category": "外套大衣",
+      "title": "高级保暖羽绒大衣",
+      "price_cny": 999,
+      "price_note": "¥999 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000075996/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000075996",
+      "is_shoe": false,
+      "title_cn": "优衣库高领羽绒大衣",
+      "score": 8.2,
+      "style_tags": [
+        "极简通勤",
+        "老钱静奢"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比"
+      ],
+      "material_note": "采用高密度尼龙外壳填充90%白鹅绒，面料防泼水处理，保暖与防风兼备。",
+      "visual_note": "简约立领设计，长度及膝，深灰或藏蓝配色低调奢华，版型修身且具垂感。",
+      "shanghai_advice": "90%白鹅绒保暖性过强，适合0度以下严寒，本周上海穿着会过热。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "ba47374a313b",
+      "brand": "Uniqlo",
+      "category": "衬衫卫衣",
+      "title": "两面穿摇粒绒背心",
+      "price_cny": 99,
+      "price_note": "¥99 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000075243/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000075243",
+      "is_shoe": false,
+      "title_cn": "优衣库双面穿仿羊羔绒立领背心",
+      "score": 8.1,
+      "style_tags": [
+        "质感基础",
+        "都市机能"
+      ],
+      "metric_tags": [
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "100%聚酯纤维仿羊羔绒与微防水布双面设计，99元特价极具性价比与实用耐造度。",
+      "visual_note": "小立领轻便箱型廓形，米白色绒感软糯温暖，双面切换提升搭配多样性，毫无臃肿感。",
+      "shanghai_advice": "仿羊羔绒背心保暖适中，适合本周上海气温，搭配长袖内搭直接穿出门。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "88ec5e471b79",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "纽扣袢细节针织开襟衫",
+      "price_cny": 800,
+      "price_note": "¥800 (官网人民币)",
+      "material_raw": "76 76 / 24 24",
+      "cover_img": "https://static.massimodutti.cn/3/photos/809_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/809_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/纽扣袢细节针织开襟衫-l01417231.html",
+      "is_shoe": false,
+      "title_cn": "MD高羊毛含量扣袢针织开衫",
+      "score": 8.3,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "高达76%天然羊毛混纺24%锦纶，手感扎实软糯且不易变形，800元用料扎实显档次。",
+      "visual_note": "独特的纽扣袢细节打破常规开衫单调，版型挺括合身，垂坠质感好，散发静奢雅痞氛围。",
+      "shanghai_advice": "高羊毛含量针织开衫保暖透气，适合8-12度天气，直接穿出门舒适。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "71eeedadc2ac",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "纽扣细节 Polo 衫领针织开襟衫",
+      "price_cny": 450,
+      "price_note": "¥450 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/401_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/401_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/纽扣细节-polo-衫领针织开襟衫-l01335201.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti长袖Polo针织开衫",
+      "score": 8.3,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "推测为纯棉或棉混纺精细针织，纱线细腻平整，垂顺亲肤，450元价位品质感突出。",
+      "visual_note": "经典Polo领搭配同色纽扣，平整合体的意式裁剪，线条极简克制，轻松烘托静奢氛围。",
+      "shanghai_advice": "棉质针织开衫厚度适中，适合本周上海微凉天气，搭配长裤直接穿出门。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "30bf16bc2f0a",
+      "brand": "Uniqlo",
+      "category": "毛衣针织",
+      "title": "souffle yarn舒芙蕾针织衫/长袖",
+      "price_cny": 99,
+      "price_note": "¥99 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000075723/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000075723",
+      "is_shoe": false,
+      "title_cn": "优衣库舒芙蕾提花圆领针织衫",
+      "score": 8.1,
+      "style_tags": [
+        "复古运动",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "特种舒芙蕾晴纶混纺纱线，触感软糯不扎肤且不易掉毛，99元特价档位极具性价比。",
+      "visual_note": "费尔岛北欧风提花图案搭配米白底色，洋溢温暖冬日氛围，落肩箱型剪裁松弛随性。",
+      "shanghai_advice": "舒芙蕾针织衫触感软糯，厚度适合8-12度，作为内搭或单穿均适宜。",
+      "ai_model": "gemini-3.8-flash",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "ee674862b900",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "100%羊毛拉链针织开衫",
+      "price_cny": 700,
+      "price_note": "¥700 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/983_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/983_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/100羊毛拉链针织开衫-l01431222.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti 纯羊毛拉链开衫",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用100%纯羊毛材质，触感温润细腻，保暖性与透气性兼备，无劣质化纤掺杂，定价合理。",
+      "visual_note": "经典拉链开衫版型，剪裁利落垂顺，色彩沉稳高级，兼顾商务休闲与松弛感。",
+      "shanghai_advice": "纯羊毛拉链开衫保暖性佳，适合本周上海气温，搭配风衣或夹克出门。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "7283ab3df645",
+      "brand": "Uniqlo",
+      "category": "毛衣针织",
+      "title": "HEATTECH混纺高领T恤/EXTRA WARM长袖9%羊绒",
+      "price_cny": 99,
+      "price_note": "¥99 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000074080/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000074080",
+      "is_shoe": false,
+      "title_cn": "Uniqlo C系列羊绒混纺高领T恤",
+      "score": 8.0,
+      "style_tags": [
+        "极简通勤",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "含有9%羊绒成分的混纺面料，兼顾亲肤软糯触感与高性价比，质感超越同价位基础款。",
+      "visual_note": "优雅的高领剪裁，粉嫩柔和的配色高级显白，修身版型勾勒出精致的肩颈线条。",
+      "shanghai_advice": "羊绒混纺高领T恤亲肤保暖，适合8-12度天气，作为内搭或单穿均适宜。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-11 23:54 (UTC+8)"
+    },
+    {
+      "id": "cff5e2f467f4",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "100%纯棉 V 领针织 POLO 衫",
+      "price_cny": 250,
+      "price_note": "¥250 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/530_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/530_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/100纯棉-v-领针织-polo-衫-l00837175.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti纯棉V领POLO衫",
+      "score": 8.1,
+      "style_tags": [
+        "极简通勤",
+        "老钱静奢"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "全棉面料，纤维细腻柔软，透气性佳，成本低廉，性价比高。",
+      "visual_note": "V领设计简洁利落，版型修身，配色低调，适合通勤场合，缺少亮点。",
+      "shanghai_advice": "纯棉V领POLO衫透气舒适，适合本周上海微凉天气，搭配外套直接穿出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "fb4d0039793d",
+      "brand": "Massimo Dutti",
+      "category": "衬衫卫衣",
+      "title": "标准版100%亚麻衬衫",
+      "price_cny": 400,
+      "price_note": "¥400 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/642_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/642_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/标准版100亚麻衬衫-l01906284.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti 100%亚麻衬衫",
+      "score": 8.6,
+      "style_tags": [
+        "老钱静奢",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "100%亚麻面料，天然纤维，透气轻薄，手感略硬但随穿着柔软。",
+      "visual_note": "版型简洁，直肩落肩，略宽松，色彩低调，适合层叠。",
+      "shanghai_advice": "100%亚麻衬衫轻薄透气，适合8-12度天气，搭配针织衫或风衣出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "5285c15bcf80",
+      "brand": "UR",
+      "category": "衬衫卫衣",
+      "title": "Oversized Crew Neck Cotton Embroidered Hem T-shirt",
+      "price_cny": 307,
+      "price_note": "≈¥307 ($45)",
+      "material_raw": "SPU : UML460131 Color : Grey Material Composition : 100% cotton Design Details : Oversized crew-neck T-shirt in mid-weight, non-stretch fabric; embroidered hem detail and discrete logo embroidery; care: wash cold, delica",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UML460131H0A_2.jpg?v=1785816020",
+      "model_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UML460131H0A_1.jpg?v=1785816020",
+      "url": "https://global.urbanrevivo.com/products/oversized-crew-neck-cotton-embroidered-hem-t-shirt-uml460131",
+      "is_shoe": false,
+      "title_cn": "UR 100%棉Oversized刺绣T恤",
+      "score": 8.0,
+      "style_tags": [
+        "松弛街头"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "100%纯棉面料，柔软亲肤，厚度适中，非弹性，舒适透气。",
+      "visual_note": "宽松落肩版型，灰色基调配刺绣，街头感强，易于层搭。",
+      "shanghai_advice": "纯棉Oversized T恤厚度适中，适合本周上海气温，搭配长裤直接穿出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "035e23ba0518",
+      "brand": "Uniqlo",
+      "category": "外套大衣",
+      "title": "高级保暖羽绒大衣",
+      "price_cny": 599,
+      "price_note": "¥599 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000075663/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000075663",
+      "is_shoe": false,
+      "title_cn": "优衣库高级保暖羽绒大衣",
+      "score": 8.3,
+      "style_tags": [
+        "都市机能"
+      ],
+      "metric_tags": [
+        "防水耐造",
+        "高性价比"
+      ],
+      "material_note": "高品质鸭绒填充，外层聚酯防泼水面料，轻盈保暖防雨。",
+      "visual_note": "修身直筒剪裁，低调灰或深蓝色，简约大气，百搭。",
+      "shanghai_advice": "高级保暖羽绒大衣过于厚重，适合深冬严寒，本周上海穿着会过热。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "cadc0f4bc833",
+      "brand": "Zara",
+      "category": "休闲裤装",
+      "title": "直筒牛仔裤",
+      "price_cny": 429,
+      "price_note": "¥429 (官网人民币)",
+      "material_raw": "从臀部到脚踝的直筒剪裁，廓形既不收窄也不宽松。中腰。硬质面料。 采用棉质牛仔面料制成的直筒牛仔裤。五口袋。水洗效果。正面搭扣，配有纽扣。",
+      "cover_img": "https://static.zara.cn/assets/public/3d0f/93bb/45764cf9ae8c/014c36c444bd/00840316445-e1/00840316445-e1.jpg?ts=1787148921902&w=600",
+      "model_img": "https://static.zara.cn/assets/public/a0a5/8ab5/f1c348449439/07dafc893937/00840316445-p/00840316445-p.jpg?ts=1787223177910&w=600",
+      "url": "https://www.zara.cn/cn/zh/%E7%9B%B4%E7%AD%92%E7%89%9B%E4%BB%94%E8%A3%A4-p00840316.html",
+      "is_shoe": false,
+      "title_cn": "Zara 直筒硬质牛仔裤",
+      "score": 8.0,
+      "style_tags": [
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "100%棉牛仔布，硬挺有型，做旧水洗，耐磨舒适。",
+      "visual_note": "直筒中腰剪裁，版型利落，深色水洗，五口袋设计，百搭。",
+      "shanghai_advice": "直筒硬质牛仔裤耐磨有型，适合本周上海气温，搭配针织衫或风衣出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "9adc227f75d8",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺高领针织衫",
+      "price_cny": 500,
+      "price_note": "¥500 (官网人民币)",
+      "material_raw": "44 44 / 32 32 / 14 14 / 10 10",
+      "cover_img": "https://static.massimodutti.cn/3/photos/706_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/706_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺高领针织衫-l01494249.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti 羊毛混纺高领针织衫",
+      "score": 8.4,
+      "style_tags": [
+        "老钱静奢",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "含44%羊毛混纺，柔软保暖，手感细腻，兼具弹性。",
+      "visual_note": "高领修身设计，深灰或驼色，简约大方，易层搭。",
+      "shanghai_advice": "羊毛混纺高领针织衫保暖适中，适合8-12度天气，直接穿出门舒适。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "51f437d232b0",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混色针织衫",
+      "price_cny": 450,
+      "price_note": "¥450 (官网人民币)",
+      "material_raw": "60 60 / 30 30 / 10 10",
+      "cover_img": "https://static.massimodutti.cn/3/photos/707_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/707_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混色针织衫-l01458249.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti羊毛混色针织衫",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "60%羊毛混纺，450元价位提供较高羊毛占比，符合MD一贯的高性价比天然材质策略，质感扎实。",
+      "visual_note": "混色设计增加视觉层次，版型预计为经典修身或微宽松，适合商务休闲场景，色彩高级耐看。",
+      "shanghai_advice": "60%羊毛混色针织衫质感扎实，适合本周上海微凉天气，直接穿出门。",
+      "ai_model": "qwen/qwen3.8-27b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "7e0804b0db03",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "100%纯棉 V 领针织 POLO 衫",
+      "price_cny": 250,
+      "price_note": "¥250 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/806_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/806_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/100纯棉-v-领针织-polo-衫-l00837175.html",
+      "is_shoe": false,
+      "title_cn": "纯棉V领针织Polo衫",
+      "score": 8.4,
+      "style_tags": [
+        "极简通勤",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用100%高支纯棉纱线，手感柔软且透气，天然纤维无化纤掺杂，舒适度佳。",
+      "visual_note": "V领剪裁利落，肩线平直，版型修身且垂感适中，配色低调百搭，适合层叠穿搭。",
+      "shanghai_advice": "纯棉V领针织Polo衫透气柔软，适合8-12度天气，搭配外套直接穿出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "d57727d7f6e2",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混色针织衫",
+      "price_cny": 450,
+      "price_note": "¥450 (官网人民币)",
+      "material_raw": "57 57 / 20 20 / 3 3",
+      "cover_img": "https://static.massimodutti.cn/3/photos/801_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/801_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混色针织衫-l01455249.html",
+      "is_shoe": false,
+      "title_cn": "羊毛混色针织衫",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "主体为57%羊毛+20%羊绒混纺，保暖且手感细腻，少量合成纤维提升耐磨性。",
+      "visual_note": "版型宽松略带垂感，混色拼接提升层次感，配色低调雅致，适合叠穿毛呢大衣。",
+      "shanghai_advice": "羊毛羊绒混纺针织衫保暖细腻，适合本周上海气温，搭配风衣或夹克出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "40cfd24e63d0",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "100%棉质微纹理针织 Polo 衫",
+      "price_cny": 350,
+      "price_note": "¥350 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/640_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/640_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/100棉质微纹理针织-polo-衫-l00842175.html",
+      "is_shoe": false,
+      "title_cn": "棉质微纹理Polo衫",
+      "score": 8.0,
+      "style_tags": [
+        "极简通勤",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用100%高支棉纱，表面微纹理提升质感，柔软透气且耐磨，舒适度高。",
+      "visual_note": "Polo领口剪裁简洁，肩线略有立体感，配色低调，版型修身适合层叠穿搭。",
+      "shanghai_advice": "棉质微纹理Polo衫舒适透气，适合8-12度天气，作为内搭或单穿均适宜。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "b98580a2b1f1",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "polo 衫领罗纹针织开襟衫",
+      "price_cny": 600,
+      "price_note": "¥600 (官网人民币)",
+      "material_raw": "70 70 / 25 25 / 5 5",
+      "cover_img": "https://static.massimodutti.cn/3/photos/829_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/829_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/polo-衫领罗纹针织开襟衫-l00918226.html",
+      "is_shoe": false,
+      "title_cn": "polo领罗纹针织开襟衫",
+      "score": 8.4,
+      "style_tags": [
+        "老钱静奢"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "主料70%羊毛，余为少量合成纤维，天然面料比例高，保暖性佳且手感细腻。",
+      "visual_note": "罗纹领口与开襟拼接，版型修身，深蓝配色沉稳，兼具正式与休闲，易于日常搭配。",
+      "shanghai_advice": "70%羊毛罗纹针织开衫保暖性佳，适合本周上海微凉天气，直接穿出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "b1df5c7ff91a",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺纽扣针织开襟衫",
+      "price_cny": 600,
+      "price_note": "¥600 (官网人民币)",
+      "material_raw": "65 65 / 25 25 / 10 10",
+      "cover_img": "https://static.massimodutti.cn/3/photos/700_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/700_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺纽扣针织开襟衫-l01474228.html",
+      "is_shoe": false,
+      "title_cn": "羊毛混纺纽扣针织开襟衫",
+      "score": 8.1,
+      "style_tags": [
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用65%羊毛混纺，余为合成纤维，天然面料比例高，保暖且手感柔软。",
+      "visual_note": "纽扣开襟经典设计，版型略修身，米灰配色低调，易于叠穿，兼顾商务与休闲。",
+      "shanghai_advice": "65%羊毛混纺开襟衫手感柔软，适合8-12度天气，搭配长裤直接穿出门。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "5f42fae6b78c",
+      "brand": "Massimo Dutti",
+      "category": "外套大衣",
+      "title": "法兰绒飞行员夹克",
+      "price_cny": 1600,
+      "price_note": "¥1600 (官网人民币)",
+      "material_raw": "100 100",
+      "cover_img": "https://static.massimodutti.cn/3/photos/700_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/700_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/法兰绒飞行员夹克-l02891350.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti 羊毛法兰绒飞行员夹克",
+      "score": 8.2,
+      "style_tags": [
+        "极简通勤",
+        "老钱静奢"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "采用100%羊毛法兰绒面料，触感细腻温暖且富有质感，符合千元级高品质天然材质标准。",
+      "visual_note": "经典短款飞行员廓形结合隐形拉链设计，线条干净干练，深色法兰绒肌理呈现低调静奢质感。",
+      "shanghai_advice": "羊毛法兰绒飞行员夹克保暖防风，适合本周上海气温，直接穿出门舒适。",
+      "ai_model": "gemini-3.6-flash",
+      "added_at": "2026-12-10 22:53 (UTC+8)"
+    },
+    {
+      "id": "3dde3718bbbb",
+      "brand": "UR",
+      "category": "外套大衣",
+      "title": "Long Sleeve Hooded Quilted Duck Down Jacket",
+      "price_cny": 1330,
+      "price_note": "≈¥1330 ($199)",
+      "material_raw": "SPU: UMM160019 Color: Black, Medium Grey Material Composition: The shell is 56% polyester and 44% polyamide, paired with a 100% polyester lining and 240g of 90% duck down filling. Design Details: This hooded piece includ",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UMM160019BA1_2.jpg?v=1796034154",
+      "model_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UMM160019BA1_1.jpg?v=1796034154",
+      "url": "https://global.urbanrevivo.com/products/long-sleeve-hooded-quilted-duck-down-jacket-umm160019",
+      "is_shoe": false,
+      "title_cn": "UR 连帽长款90鸭绒羽绒服",
+      "score": 8.2,
+      "style_tags": [
+        "都市机能",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "高性价比"
+      ],
+      "material_note": "表层聚酯锦纶混纺防风面料，填充240g的90%优质鸭绒，充绒扎实，保暖抗寒性能出色。",
+      "visual_note": "连帽长款廓形剪裁，绗缝工艺立体规整，黑色百搭且硬朗，具备强烈的都市机能氛围。",
+      "shanghai_advice": "240g充绒羽绒服保暖性极强，适合严寒天气，本周上海穿着会过热。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-09 20:06 (UTC+8)"
+    },
+    {
+      "id": "a3e63b7fd69b",
+      "brand": "Zara",
+      "category": "衬衫卫衣",
+      "title": "皮革运动鞋 ZARA / KOLOR",
+      "price_cny": 849,
+      "price_note": "¥849 (官网人民币)",
+      "material_raw": "复古式运动鞋。皮革鞋面，采用不同材质拼接而成。皮革细节装饰，反绒皮饰层。采用系带设计。圆形楦子。弹力撞色鞋底。 Zara / kolor 特别系列。",
+      "cover_img": "https://static.zara.cn/assets/public/c119/c352/25d844b3bc59/6cd4ba16315e/12255920001-e1/12255920001-e1.jpg?ts=1795619687807&w=600",
+      "model_img": "https://static.zara.cn/assets/public/6634/1697/48cd47a8afad/b4574ec6a2bf/07380998801-p/07380998801-p.jpg?ts=1796108938871&w=600",
+      "url": "https://www.zara.cn/cn/zh/%E7%9A%AE%E9%9D%A9%E8%BF%90%E5%8A%A8%E9%9E%8B-zara---kolor-p12255920.html",
+      "is_shoe": false,
+      "title_cn": "Zara x Kolor联名皮革运动鞋",
+      "score": 8.2,
+      "style_tags": [
+        "复古运动",
+        "松弛街头"
+      ],
+      "metric_tags": [
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "头层皮革鞋面拼接反绒皮饰层，搭配撞色弹力橡胶底，联名系列用料与工艺超出常规快时尚。",
+      "visual_note": "德训鞋改良版型，多材质拼接层次分明，复古大底与高级灰白配色极具Clean Fit日常百搭感。",
+      "shanghai_advice": "皮革运动鞋透气耐磨，适合8-12度天气，搭配风衣或夹克直接穿出门。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-09 20:06 (UTC+8)"
+    },
+    {
+      "id": "81ac826ddfc5",
+      "brand": "Zara",
+      "category": "外套大衣",
+      "title": "棉服独指手套 ZARA / KOLOR",
+      "price_cny": 329,
+      "price_note": "¥329 (官网人民币)",
+      "material_raw": "独指手套，采用科技面料，内里棉服设计。手腕处配有罗纹裤脚和弹力调节。 Zara / kolor 特别系列。",
+      "cover_img": "https://static.zara.cn/assets/public/2d66/80fb/556e4ecf932d/eac2ac722a9d/03920484505-e1/03920484505-e1.jpg?ts=1795605447220&w=600",
+      "model_img": "",
+      "url": "https://www.zara.cn/cn/zh/%E6%A3%89%E6%9C%8D%E7%8B%AC%E6%8C%87%E6%89%8B%E5%A5%97-zara---kolor-p03920484.html",
+      "is_shoe": false,
+      "title_cn": "Zara x Kolor联名棉服独指手套",
+      "score": 8.0,
+      "style_tags": [
+        "都市机能",
+        "复古运动"
+      ],
+      "metric_tags": [
+        "防水耐造",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用科技防水面料外层，内里充棉设计，搭配罗纹手腕与弹力调节扣，兼具机能与保暖性。",
+      "visual_note": "独特的独指（Mittens）造型设计，军绿色调军事机能风浓郁，极具联名辨识度与搭配玩味。",
+      "shanghai_advice": "防水充棉手套保暖适中，适合本周上海微凉天气，搭配风衣或夹克出门。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-09 20:06 (UTC+8)"
+    },
+    {
+      "id": "3d5428003b5a",
+      "brand": "Zara",
+      "category": "毛衣针织",
+      "title": "100% 山羊绒开衫 AARON LEVINE X zara",
+      "price_cny": 1099,
+      "price_note": "¥1099 (官网人民币)",
+      "material_raw": "修身直筒轻质针织开衫，采用山羊绒纺面料（除弹性纤维外）。V 领和长袖。罗纹饰边。正面纽扣搭扣。 Aaron Levine x zara 特别系列。",
+      "cover_img": "https://static.zara.cn/assets/public/b5c2/2f8b/41c74d25a097/aed0a35640b6/02893385717-e1/02893385717-e1.jpg?ts=1795003716245&w=600",
+      "model_img": "https://static.zara.cn/assets/public/a6c6/8198/ab7e403eb97c/74d5f4dd1faa/02893385717-p/02893385717-p.jpg?ts=1795013173390&w=600",
+      "url": "https://www.zara.cn/cn/zh/100-%E5%B1%B1%E7%BE%8A%E7%BB%92%E5%BC%80%E8%A1%AB-aaron-levine-x-zara-p02893385.html",
+      "is_shoe": false,
+      "title_cn": "Aaron Levine联名山羊绒开衫",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "采用100%纯山羊绒面料，触感软糯轻盈，材质天然保暖。千元价位在快时尚中上限较高，但用料扎实。",
+      "visual_note": "修身直筒剪裁配合经典V领，线条利落不拖沓，深炭灰色低调高级，单穿或作西装内搭皆显质感。",
+      "shanghai_advice": "纯山羊绒开衫轻盈保暖，适合8-12度天气，作为内搭或单穿均适宜。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-09 20:06 (UTC+8)"
+    },
+    {
+      "id": "b94eadc059dc",
+      "brand": "Zara",
+      "category": "毛衣针织",
+      "title": "100%山羊绒 V 领针织衫",
+      "price_cny": 1199,
+      "price_note": "¥1199 (官网人民币)",
+      "material_raw": "宽松剪裁针织衫，采用山羊绒纺面料（弹力除外）。V 领及长袖。罗纹饰层。",
+      "cover_img": "https://static.zara.cn/assets/public/d3ae/3e37/970d4924b984/e1bbfe51033f/02893350654-e1/02893350654-e1.jpg?ts=1793023364781&w=600",
+      "model_img": "https://static.zara.cn/assets/public/540b/0db2/3b6949f79022/24e8033ce7af/02893350654-p/02893350654-p.jpg?ts=1793635881361&w=600",
+      "url": "https://www.zara.cn/cn/zh/100%E5%B1%B1%E7%BE%8A%E7%BB%92-v-%E9%A2%86%E9%92%88%E7%BB%87%E8%A1%AB-p02893350.html",
+      "is_shoe": false,
+      "title_cn": "100%山羊绒V领针织衫",
+      "score": 8.4,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "100%纯山羊绒材质，保暖透气性极佳。千元出头的定价对于纯山羊绒而言在快时尚中物有所值。",
+      "visual_note": "高饱和度的电光紫色视觉冲击力极强，V领剪裁修饰颈部线条，宽松版型自带慵懒高级的老钱风。",
+      "shanghai_advice": "100%山羊绒V领针织衫透气保暖，适合本周上海气温，直接穿出门舒适。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-09 20:06 (UTC+8)"
+    },
+    {
+      "id": "b3d6d17117d0",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺绞花针织开襟衫",
+      "price_cny": 1100,
+      "price_note": "¥1100 (官网人民币)",
+      "material_raw": "65 65 / 20 20 / 15 15",
+      "cover_img": "https://static.massimodutti.cn/3/photos/706_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/706_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺绞花针织开襟衫-l01499238.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti羊毛混纺绞花开衫",
+      "score": 8.1,
+      "style_tags": [
+        "老钱静奢",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "采用羊毛混纺绞花编织，具有良好的保暖性与细腻触感，定价基本符合其材质工艺。",
+      "visual_note": "经典绞花纹理彰显复古质感，版型利落大方，色彩沉稳百搭，极具高级感。",
+      "shanghai_advice": "羊毛混纺绞花开衫保暖细腻，适合8-12度天气，搭配长裤直接穿出门。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "3fec37b3c800",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺绞花针织开襟衫",
+      "price_cny": 1100,
+      "price_note": "¥1100 (官网人民币)",
+      "material_raw": "65 65 / 20 20 / 15 15",
+      "cover_img": "https://static.massimodutti.cn/3/photos/700_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/700_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺绞花针织开襟衫-l01499238.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti羊毛混纺绞花开衫",
+      "score": 8.1,
+      "style_tags": [
+        "老钱静奢",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "采用羊毛混纺绞花编织，具有良好的保暖性与细腻触感，定价基本符合其材质工艺。",
+      "visual_note": "经典绞花纹理彰显复古质感，版型利落大方，色彩沉稳百搭，极具高级感。",
+      "shanghai_advice": "羊毛混纺绞花开衫质感良好，适合本周上海微凉天气，直接穿出门舒适。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "f6937d7ab326",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺菱形纹理针织衫",
+      "price_cny": 900,
+      "price_note": "¥900 (官网人民币)",
+      "material_raw": "70 70 / 30 30",
+      "cover_img": "https://static.massimodutti.cn/3/photos/706_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/706_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺菱形纹理针织衫-l01450234.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti羊毛混纺菱形纹针织衫",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "含有较高比例的天然羊毛成分，质感细腻软糯，兼具保暖性与亲肤触感，物有所值。",
+      "visual_note": "复古菱形肌理纹样低调高级，版型剪裁利落有型，完美平衡商务与休闲风格。",
+      "shanghai_advice": "高比例羊毛菱形纹针织衫软糯保暖，能有效抵御寒风，适合本周气温穿着。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "fe9cb0187896",
+      "brand": "Uniqlo",
+      "category": "休闲裤装",
+      "title": "HEATTECH ULTRA WARM紧身裤",
+      "price_cny": 149,
+      "price_note": "¥149 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000076296/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000076296",
+      "is_shoe": false,
+      "title_cn": "优衣库特暖高科技保暖紧身打底裤",
+      "score": 8.0,
+      "style_tags": [
+        "质感基础"
+      ],
+      "metric_tags": [
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用特殊保暖纤维与高弹混纺纱线，具备优秀的发热锁温机能，性价比极高。",
+      "visual_note": "修身贴合的剪裁线条流畅，作为内搭隐形无痕，灰色调实用百搭。",
+      "shanghai_advice": "特暖紧身打底裤发热锁温，作为内层可显著提升腿部保暖，适合本周低温。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "3da04ca17b3a",
+      "brand": "Massimo Dutti",
+      "category": "外套大衣",
+      "title": "100%羊毛西装长裤",
+      "price_cny": 1100,
+      "price_note": "¥1100 (官网人民币)",
+      "material_raw": "100 100 / 65 65 / 35 35",
+      "cover_img": "https://static.massimodutti.cn/3/photos/401_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/401_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/100羊毛西装长裤-l02886387.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti纯羊毛西装长裤",
+      "score": 8.5,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "100%优质纯羊毛打造，面料质感高级且垂顺挺括，完美对标千元级的高端用料。",
+      "visual_note": "经典西裤版型修饰腿型，裤线笔挺利落，自带低调奢华的都市精英氛围感。",
+      "shanghai_advice": "纯羊毛西装长裤垂顺挺括，天然保暖，适合本周正式或休闲场合直接穿着。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "d1843b301a1b",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺半高领针织衫",
+      "price_cny": 900,
+      "price_note": "¥900 (官网人民币)",
+      "material_raw": "80 80 / 20 20",
+      "cover_img": "https://static.massimodutti.cn/3/photos/706_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/706_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺半高领针织衫-l01482222.html",
+      "is_shoe": false,
+      "title_cn": "MD羊毛混纺半高领针织衫",
+      "score": 8.5,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "高比例羊毛混纺材质，手感细腻软糯，兼具保暖性与垂坠质感，物有所值。",
+      "visual_note": "半高领剪裁利落修身，版型克制优雅，纯色设计极具高级感，完美契合静奢通勤风。",
+      "shanghai_advice": "高比例羊毛半高领针织衫保暖亲肤，垂坠感好，适合本周寒冷天气穿着。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "3937efeb30e9",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺高领针织衫",
+      "price_cny": 800,
+      "price_note": "¥800 (官网人民币)",
+      "material_raw": "50 50 / 40 40 / 10 10",
+      "cover_img": "https://static.massimodutti.cn/3/photos/401_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/401_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺高领针织衫-l00857175.html",
+      "is_shoe": false,
+      "title_cn": "MD羊毛混纺高领针织衫",
+      "score": 8.7,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "甄选高品质羊毛混纺，面料扎实保暖且亲肤透气，天然纤维质感高级，定价合理。",
+      "visual_note": "高领设计修饰颈部线条，剪裁立体挺括，版型优雅大气，尽显低调奢华的都市品味。",
+      "shanghai_advice": "高品质羊毛高领针织衫面料扎实，保暖透气，完美适配本周上海低温环境。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "ff8c191b9b2f",
+      "brand": "UR",
+      "category": "休闲裤装",
+      "title": "Vintage Washed Mid-rise Wide-leg Cotton Jeans",
+      "price_cny": 467,
+      "price_note": "≈¥467 ($69)",
+      "material_raw": "SPU: UUV860094 Color: Blue Material Composition: Crafted from 100% cotton denim with a substantial medium thickness and slight stretch for refined comfort. Construction includes non-textile parts of animal origin. Design",
+      "cover_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UUV860094L2A_3.jpg?v=1789976245",
+      "model_img": "https://cdn.shopify.com/s/files/1/0504/7644/9942/files/UUV860094L2A_1.jpg?v=1789976245",
+      "url": "https://global.urbanrevivo.com/products/vintage-washed-mid-rise-wide-leg-cotton-jeans-uuv860094",
+      "is_shoe": false,
+      "title_cn": "复古宽腿牛仔裤",
+      "score": 8.7,
+      "style_tags": [
+        "复古运动",
+        "松弛街头"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "采用100%纯棉牛仔布，厚度适中并含微弹纤维，手感柔软且具一定弹性，透气性佳。",
+      "visual_note": "中腰宽腿版型垂感十足，复古蓝色做旧处理，肩线简洁，整体廓形宽松且具层次感。",
+      "shanghai_advice": "宽腿牛仔裤厚度适中含微弹，透气且有一定挡风性，搭配保暖上衣可外穿。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "9c88458e8dab",
+      "brand": "Massimo Dutti",
+      "category": "毛衣针织",
+      "title": "羊毛混纺绞花针织开襟衫",
+      "price_cny": 1100,
+      "price_note": "¥1100 (官网人民币)",
+      "material_raw": "65 65 / 20 20 / 15 15",
+      "cover_img": "https://static.massimodutti.cn/3/photos/401_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/401_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/羊毛混纺绞花针织开襟衫-l01471238.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti羊毛混纺绞花针织开襟衫",
+      "score": 8.0,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "较高比例的天然羊毛混纺，克重扎实，面料质感细腻有分量，对得起千元价位。",
+      "visual_note": "经典绞花编织带来复古立体纹理，版型松弛有度，尽显低调内敛的老钱静奢风格。",
+      "shanghai_advice": "高比例羊毛绞花开襟衫克重扎实，保暖性强，适合本周低温下作为外层或中层。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "b9fe94f7c3c1",
+      "brand": "Massimo Dutti",
+      "category": "外套大衣",
+      "title": "双层织物羊毛混纺夹克",
+      "price_cny": 2300,
+      "price_note": "¥2300 (官网人民币)",
+      "material_raw": "71 71 / 25 25 / 4 4 / 51 51 / 49 49",
+      "cover_img": "https://static.massimodutti.cn/3/photos/706_2_1_16.jpg",
+      "model_img": "https://static.massimodutti.cn/3/photos/706_1_1_16.jpg",
+      "url": "https://www.massimodutti.cn/cn/双层织物羊毛混纺夹克-l02606362.html",
+      "is_shoe": false,
+      "title_cn": "Massimo Dutti双层织物羊毛混纺夹克",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "上海适穿"
+      ],
+      "material_note": "高比例羊毛双层织物结构，用料扎实厚重，防风保暖与材质质感均达到较高标准。",
+      "visual_note": "剪裁立体挺括，双层结构带来极佳的垂坠感与高级配色，完美驾驭都市绅士风格。",
+      "shanghai_advice": "双层羊毛混纺夹克用料厚重，防风保暖性能优异，适合本周寒冷天气外穿。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 19:25 (UTC+8)"
+    },
+    {
+      "id": "9c44844bce53",
+      "brand": "Zara",
+      "category": "外套大衣",
+      "title": "100% 羊毛宽松版型大衣外套",
+      "price_cny": 1399,
+      "price_note": "¥1399 (官网人民币)",
+      "material_raw": "宽松版型大衣外套，采用羊毛面料制成。领口翻领，长袖袖口配有可调节绊带。胯部设有饰边口袋。附带内口袋细节装饰。下摆背部开叉。正面搭扣闭合。",
+      "cover_img": "https://static.zara.cn/assets/public/2286/5da1/12cb464f9c87/96fe229863d2/09621126807-e1/09621126807-e1.jpg?ts=1796134335707&w=600",
+      "model_img": "https://static.zara.cn/assets/public/a9ed/6b17/0be34010bccd/9ed2eb5ab767/09621126807-p/09621126807-p.jpg?ts=1796143032157&w=600",
+      "url": "https://www.zara.cn/cn/zh/100-%E7%BE%8A%E6%AF%9B%E5%AE%BD%E6%9D%BE%E7%89%88%E5%9E%8B%E5%A4%A7%E8%A1%A3%E5%A4%96%E5%A5%97-p09621126.html",
+      "is_shoe": false,
+      "title_cn": "Zara 100%羊毛大衣",
+      "score": 8.6,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料",
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "全羊毛面料，手感柔软且具天然保暖性，定价与材质匹配度高。",
+      "visual_note": "宽松版型配翻领，肩线自然垂坠，配色低调经典，适合多场合。",
+      "shanghai_advice": "100%羊毛大衣天然保暖，手感柔软，能有效抵御本周寒风，适合直接外穿。",
+      "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
+      "added_at": "2026-12-08 11:16 (UTC+8)"
+    },
+    {
+      "id": "00984b294a05",
+      "brand": "Uniqlo",
+      "category": "外套大衣",
+      "title": "高级保暖羽绒长大衣",
+      "price_cny": 999,
+      "price_note": "¥999 (官网人民币)",
+      "material_raw": "优衣库官网男装当季款",
+      "cover_img": "https://www.uniqlo.cn/hmall/test/u0000000075945/main/first/561/1.jpg",
+      "model_img": "",
+      "url": "https://www.uniqlo.cn/product-detail.html?productCode=u0000000075945",
+      "is_shoe": false,
+      "title_cn": "优衣库高级保暖羽绒长款大衣",
+      "score": 8.5,
+      "style_tags": [
+        "极简通勤",
+        "质感基础"
+      ],
+      "metric_tags": [
+        "高性价比",
+        "上海适穿"
+      ],
+      "material_note": "高蓬松度羽绒填充配合防风面料，保暖性能扎实，千元内价格带来极高的御寒材质价值比。",
+      "visual_note": "长款大衣廓形包裹感强，毛领连帽设计兼顾实用与视觉层次，浅米色打破冬日沉闷，高级感十足。",
+      "shanghai_advice": "高蓬松度羽绒长款大衣保暖扎实，防风面料应对降水，是本周御寒首选。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 11:16 (UTC+8)"
+    },
+    {
+      "id": "9e12bff841aa",
+      "brand": "Zara",
+      "category": "休闲裤装",
+      "title": "100%羊毛宽松版型裤子",
+      "price_cny": 549,
+      "price_note": "¥549 (官网人民币)",
+      "material_raw": "修身直筒裤子，选用羊毛面料（衬里除外）制成。腰身正面打褶。正面设有口袋，背面配有带排扣的饰边双层后袋。正面采用拉链与双襟排扣搭扣闭合。",
+      "cover_img": "https://static.zara.cn/assets/public/9226/a8c7/24464a41b0f6/52a3b30385cf/01564068807-e1/01564068807-e1.jpg?ts=1796134350054&w=600",
+      "model_img": "https://static.zara.cn/assets/public/6f3e/aa54/54f04fe2ab83/c3208478f0a9/01564068807-p/01564068807-p.jpg?ts=1796203363168&w=600",
+      "url": "https://www.zara.cn/cn/zh/100-%E7%BE%8A%E6%AF%9B%E5%AE%BD%E6%9D%BE%E7%89%88%E5%9E%8B%E8%A3%A4%E5%AD%90-p01564068.html",
+      "is_shoe": false,
+      "title_cn": "Zara 100%羊毛宽松西裤",
+      "score": 8.2,
+      "style_tags": [
+        "老钱静奢",
+        "极简通勤"
+      ],
+      "metric_tags": [
+        "天然面料"
+      ],
+      "material_note": "采用100%纯羊毛面料制成，天然纤维带来温润触感与高级肌理，五百元价位具备极强的质感诚意。",
+      "visual_note": "腰部经典打褶设计带来优雅垂坠感，修身直筒版型硬朗利落，深灰配色散发浓郁的老钱静奢格调。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
+      "ai_model": "gemini-3.5-flash-lite",
+      "added_at": "2026-12-08 11:16 (UTC+8)"
+    },
     {
       "id": "7c2f0fdd9b52",
       "brand": "MUJI",
@@ -37,12 +1389,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "100%再生聚酯摇粒绒，手感轻盈蓬松，167元定价在品牌环保线中极具性价比优势。",
       "visual_note": "米灰色调清爽柔和，V领排扣与弧形下摆插袋设计兼具Clean Fit层次感与利落剪裁。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-3.8-flash",
       "added_at": "2026-12-06 16:20 (UTC+8)"
     },
@@ -65,12 +1416,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "通常采用高棉混纺弹性牛仔面料，兼顾丹宁质感与居家级舒适度，199元定价性价比极高。",
       "visual_note": "复古水洗蓝配色自然耐看，阔腿直筒廓形垂坠感出色，能有效修饰腿型，日常Clean Fit百搭。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-06 16:20 (UTC+8)"
     },
@@ -94,12 +1444,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "弹力棉质混纺面料兼顾亲肤透气与活动伸展性，149元定价在基础款中极具性价比。",
       "visual_note": "深靛蓝水洗色调沉稳百搭，松紧抽绳配微宽松直筒九分剪裁，上身利落且具松弛感。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-05 16:34 (UTC+8)"
     },
@@ -121,12 +1470,10 @@
         "都市机能",
         "复古运动"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "模压橡胶覆层结合RPU外骨骼笼架与网布，工艺复杂扎实，但2004元含较高联名溢价。",
       "visual_note": "全黑炭黑配色酷感十足，夸张的立体流线型笼架与厚底轮廓极具未来机能辨识度。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-05 16:34 (UTC+8)"
     },
@@ -149,12 +1496,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "高性能防皱免烫面料，兼顾棉质舒适度与抗皱易打理特性，199元通勤性价比极高。",
       "visual_note": "经典蓝白细条纹配利落小尖领与修身剪裁，职场商务感强，但日常穿搭略显中规中矩。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-05 16:34 (UTC+8)"
     },
@@ -177,12 +1523,11 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "大面积麂皮拼接头层皮革鞋面，搭配TPU鞋带孔与加厚鞋舌，802元联名款用料扎实。",
       "visual_note": "复古面包鞋廓形比例饱满，大地棕灰碰撞淡粉透气孔，层次丰富且日常Clean Fit百搭。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-05 16:34 (UTC+8)"
     },
@@ -205,12 +1550,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "高性能防皱针织面料兼顾弹性与抗皱性，虽含化纤但199元定价提供了极佳的通勤实用性。",
       "visual_note": "经典蓝白细条纹配纽扣领，修身剪裁利落干净，商务休闲皆宜，不易出错的基础款。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-05 16:34 (UTC+8)"
     },
@@ -233,12 +1577,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "采用优衣库标志性的防皱免烫混纺面料，触感爽滑，易于打理，兼顾了日常通勤的实用耐磨性。",
       "visual_note": "经典细条纹配以利落的修身剪裁，领型挺拔，视觉上显得干练清爽，具有极强的商务与日常百搭度。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-04 09:33 (UTC+8)"
     },
@@ -261,12 +1604,11 @@
         "都市机能"
       ],
       "metric_tags": [
-        "防水耐造",
-        "上海适穿"
+        "防水耐造"
       ],
       "material_note": "鞋面由网眼布与优质麂皮拼接而成，侧边辅以合成材质支撑，搭载Air缓震与华夫格橡胶外底，用料扎实。",
       "visual_note": "高帮复古户外鞋型，洞石灰、山脉蓝与木槿红的撞色大胆且富有层次，兼具户外机能与街头复古感。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-04 09:33 (UTC+8)"
     },
@@ -289,12 +1631,11 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "防水耐造",
-        "上海适穿"
+        "防水耐造"
       ],
       "material_note": "采用合成与麂皮拼接鞋面，搭配快速系带抽绳系统与厚实中底，工艺精细，具有极强的现代机能属性。",
       "visual_note": "流线型低帮鞋楦，流沙金与黑色的撞色沉稳大气，厚底轮廓带来强烈的量感与前卫的都市机能视觉。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-04 09:33 (UTC+8)"
     },
@@ -317,12 +1658,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "采用常规弹力棉混纺面料，触感扎实且具备一定延展性，兼顾了日常穿着的舒适度与基础耐用性。",
       "visual_note": "直筒微锥的版型剪裁利落，深色系视觉收敛且百搭，能很好地修饰腿型并适配多种上衣风格。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-04 09:33 (UTC+8)"
     },
@@ -345,12 +1685,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "选用高性价比的弹力棉材质，面料厚度适中，兼具良好的吸湿透气性能与适度的拉伸弹性。",
       "visual_note": "经典的九分裤长与干净的版型处理，线条流畅自然，浅色系在视觉上显得清爽且极具包容度。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "建议内搭厚毛衣，外穿羽绒或羊毛大衣，防风防雨。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-04 09:33 (UTC+8)"
     },
@@ -378,7 +1717,7 @@
       ],
       "material_note": "鞋面融合高级皮革与质感马毛拼接，搭配粗犷锯齿橡胶大底，工艺极具辨识度。",
       "visual_note": "低帮复古流线鞋楦，海盐白鞋面与黑色大底形成强烈反差，机能与Clean Fit兼备。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "皮质拼接鞋面防风，适合本周湿冷天气，建议搭配厚袜保暖。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-03 06:10 (UTC+8)"
     },
@@ -402,12 +1741,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "100%纯棉材质且具有中等克重与挺括度，173元定价在快时尚纯棉短袖中诚意十足。",
       "visual_note": "经典白色落肩宽松版型，胸口小狐狸刺绣精致俏皮，下搭浅灰牛仔短裤清爽干净。",
-      "shanghai_advice": "气温适中，可搭配短袖T恤或薄外套出行。",
+      "shanghai_advice": "短袖T恤无法抵御本周3-13℃低温，仅可作内搭，需外穿厚外套。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-03 06:10 (UTC+8)"
     },
@@ -434,7 +1772,7 @@
       ],
       "material_note": "美产993经典用料，大面积麂皮搭配透气网布与TPU鞋眼片，做工扎实，质感对得起千元定价。",
       "visual_note": "993鞋楦饱满复古，暗蓝拼可可棕与黑色点缀层次丰富，日常Clean Fit或工装穿搭皆百搭。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "麂皮网布鞋面透气但防风性一般，建议搭配防风裤装应对湿冷。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-03 06:10 (UTC+8)"
     },
@@ -462,7 +1800,7 @@
       ],
       "material_note": "54%棉混纺46%莱赛尔纤维，兼顾棉的挺括与莱赛尔的垂坠顺滑，467元定价材质诚意在线。",
       "visual_note": "浅卡其短款夹克版型利落，罗纹下摆与简约后背剪裁凸显干净质感，极简通勤或日常叠穿皆宜。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "棉莱赛尔夹克厚度适中，适合本周10℃左右白天，早晚需加内搭。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-12-03 06:10 (UTC+8)"
     },
@@ -490,7 +1828,7 @@
       ],
       "material_note": "经典网眼鞋面拼接大面积皮革罩面与魔术贴绑带，质感厚重扎实，兼顾复古辨识度与功能支撑性。",
       "visual_note": "黑红金配色极具视觉张力，硬朗流畅的鞋楦与复杂的鞋面层次完美复刻9少年复古美式街头风。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "皮革网眼拼接鞋面质感厚重，适合日常通勤，注意雨天防滑。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-02 00:46 (UTC+8)"
     },
@@ -518,7 +1856,7 @@
       ],
       "material_note": "常规保暖化纤填充配合经典绗缝工艺，轻量化处理在保证御寒力的同时极大减轻了穿着负担。",
       "visual_note": "沉稳的大地色系配合利落的翻领及中长款廓形，剪裁克制且具有极佳的现代都市极简调性。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "绗缝棉服保暖性强，完美应对本周寒冷天气，建议搭配防风裤。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-02 00:46 (UTC+8)"
     },
@@ -546,7 +1884,7 @@
       ],
       "material_note": "选用微弹透气棉混纺工装面料，质感扎实硬挺，走线工整，兼具实用耐造与舒适度。",
       "visual_note": "温润的石灰色调配合短款立领与松紧下摆，廓形利落有型，尽显都市工装机能美学。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "工装夹克面料硬挺防风，适合本周大风天气，内搭毛衣更保暖。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-12-02 00:46 (UTC+8)"
     },
@@ -573,7 +1911,7 @@
       ],
       "material_note": "大面积透气网布结合科技合成革覆面，搭配厚实ABZORB缓震大底，用料扎实且包裹优异。",
       "visual_note": "9060解构厚底造型搭配薰衣草紫与暗银金属质感，Y2K复古与先锋科技感兼备，潮味十足。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "网布老爹鞋透气性好，但低温下脚感偏凉，建议搭配厚袜穿着。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-30 17:10 (UTC+8)"
     },
@@ -601,7 +1939,7 @@
       ],
       "material_note": "虽以化纤混纺为主，但舒芙蕾工艺带来软糯亲肤触感，结合149元定价，材质价值比极高。",
       "visual_note": "藏青底色搭配绿白复古条纹，落肩微宽松版型利落，POLO领口增添学院运动感。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "舒芙蕾针织衫触感软糯，适合做中层保暖，外搭大衣应对低温。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-30 17:10 (UTC+8)"
     },
@@ -624,12 +1962,11 @@
         "老钱静奢"
       ],
       "metric_tags": [
-        "天然面料",
-        "上海适穿"
+        "天然面料"
       ],
       "material_note": "85%棉与15%亚麻混纺，全天然材质透气挺括且自带独特肌理感，466元定价匹配其用料诚意。",
       "visual_note": "深邃靛蓝配直筒阔腿廓形，裤线利落垂顺，极简Clean Fit质感突出，非常修饰腿型。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "棉麻阔腿裤透气性强但保暖不足，本周低温易失温，建议换加绒裤。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-30 17:10 (UTC+8)"
     },
@@ -657,7 +1994,7 @@
       ],
       "material_note": "含26%羊毛、39%锦纶与35%晴纶混纺，在保证羊毛保暖质感的同时兼顾了抗皱与骨感。",
       "visual_note": "精致的半开拉链翻领设计，杂色灰卡其高级感十足，版型修身显瘦，极具静奢老钱风范。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "含羊毛混纺针织衫保暖性佳，适合本周低温，建议外搭防风外套。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-30 17:10 (UTC+8)"
     },
@@ -685,7 +2022,7 @@
       ],
       "material_note": "采用合成与织物鞋面，搭载GORE-TEX防水薄膜，搭配耐磨鞋底与金属孔眼，用料扎实耐造。",
       "visual_note": "珍珠蓝、沥青黑灰配色极具未来感，鞋楦修长流线，机能与日常穿搭平衡度极高。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "GTX防水跑鞋完美应对本周100%降水概率，保持双脚干爽温暖。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-29 16:02 (UTC+8)"
     },
@@ -713,7 +2050,7 @@
       ],
       "material_note": "采用功能性混纺面料内里加绒处理，兼顾御寒保暖与抗风性能，在299元价位段实用性极高。",
       "visual_note": "直筒微宽松版型，线条流畅不拖沓，橄榄绿色低调沉稳，日常百搭且具有不错的垂顺感。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "加绒休闲裤保暖抗风，是本周低温天气的理想下装选择。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-29 16:02 (UTC+8)"
     },
@@ -741,7 +2078,7 @@
       ],
       "material_note": "精选抗皱混纺面料复合内里加绒结构，触感舒适扎实，保暖抗风性能在线，性价比优秀。",
       "visual_note": "短款及微锥裤型利落修身，大地棕色系复古沉稳，上身视觉比例清爽，没有传统加绒裤的臃肿感。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "短款加绒裤保暖性能在线，适合本周寒冷天气，建议搭配长靴。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-29 16:02 (UTC+8)"
     },
@@ -769,7 +2106,7 @@
       ],
       "material_note": "采用柔软细腻的摇粒绒材质，质地轻盈且锁温保暖效果拔群，99元定价堪称极致性价比。",
       "visual_note": "宽松小高领套头版型，深藏青色沉稳百搭，面料呈现自然微绒质感，叠穿层次感与街头感兼备。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "摇粒绒卫衣锁温效果好，适合做中层保暖，外搭大衣应对大风。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-29 16:02 (UTC+8)"
     },
@@ -797,7 +2134,7 @@
       ],
       "material_note": "采用耐磨网眼鞋面搭配TPU焊接膜，OrthoLite鞋垫与Contagrip橡胶大底，兼具轻量化与抓地防滑性能。",
       "visual_note": "标志性窄长鞋楦与流畅线条，白灰配色层次丰富，兼具山系户外基因与现代都市Clean Fit美学。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "耐磨网眼运动鞋抓地力强，适合雨天出行，建议搭配防水裤装。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-28 16:31 (UTC+8)"
     },
@@ -825,7 +2162,7 @@
       ],
       "material_note": "网眼鞋面搭配大量合成革与TPU覆面，搭载Max Air气垫与橡胶大底，用料扎实，具备出色的缓震与耐用度。",
       "visual_note": "全黑流线型鞋身极具视觉冲击力，立体感十足的线条层次彰显强烈的千禧复古运动风格。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "合成革覆面运动鞋防风性较好，适合本周湿冷天气日常穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-28 16:31 (UTC+8)"
     },
@@ -853,7 +2190,7 @@
       ],
       "material_note": "网布鞋面搭配合成覆层与QuickLACE快绑系统，高防刮耐磨，机能包裹感强但无皮质用料。",
       "visual_note": "香草白与灰调拼色十分高级，弧形线条极具流线感，为Clean Fit与City Boy搭建神鞋。",
-      "shanghai_advice": "气温适中，可搭配长袖衬衫或薄外套出行。",
+      "shanghai_advice": "机能跑鞋包裹性强，适合运动出行，低温下建议搭配厚袜保暖。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-28 16:31 (UTC+8)"
     },
@@ -877,11 +2214,12 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "甄选100%纯羊绒材质，触感软糯细腻，保暖性能优异，百元出头的定价极具天然面料性价比。",
       "visual_note": "亮丽的玫红色调极具视觉张力，螺纹收口设计精致，可作为沉闷冬日造型的点睛之笔。",
-      "shanghai_advice": "纯羊绒手套保暖性过强，适合深秋或冬季，本周气温偏高无需佩戴。",
+      "shanghai_advice": "纯羊绒手套保暖性优异，是本周寒冷天气必备的配饰单品。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-28 16:31 (UTC+8)"
     },
@@ -905,12 +2243,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "经典纯棉牛津纺面料，挺括耐穿且透气性佳，149元定价在天然材质基础款中极具性价比。",
       "visual_note": "浅粉细条纹清新减龄，标准合身剪裁搭配经典纽扣领，单穿或作为内搭都显得干净利落。",
-      "shanghai_advice": "牛津纺衬衫透气挺括，单穿或作内搭均适宜，契合本周温和舒适的气温。",
+      "shanghai_advice": "牛津纺衬衫透气但保暖不足，本周低温仅可作内搭，需外穿厚外套。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -938,7 +2275,7 @@
       ],
       "material_note": "工程网眼配橡胶化鞋头，搭载全掌ZoomX泡棉中底与高耐磨外底，脚感顶级且配置扎实。",
       "visual_note": "黑灰暗纹鞋面低调酷飒，流线型厚底轮廓兼顾机能感与增高效果，日常Clean Fit极度百搭。",
-      "shanghai_advice": "缓震跑鞋轻便透气，适合本周日常通勤或运动，应对98%降水概率需备雨具。",
+      "shanghai_advice": "工程网眼跑鞋透气性好，但低温下脚感偏凉，建议搭配厚袜穿着。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -966,7 +2303,7 @@
       ],
       "material_note": "舒芙蕾纱线以化纤混纺为主，虽非纯羊毛但触感软糯亲肤不扎人，149元性价比极高。",
       "visual_note": "米白色调干净温柔，POLO领口修饰颈部线条，微宽松版型搭配罗纹下摆，叠穿质感出色。",
-      "shanghai_advice": "舒芙蕾针织衫触感软糯，厚度适中，适合本周作为内搭或单穿，舒适度高。",
+      "shanghai_advice": "舒芙蕾针织衫触感亲肤，适合做中层保暖，外搭大衣应对低温。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -989,12 +2326,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "天然面料",
-        "上海适穿"
+        "天然面料"
       ],
       "material_note": "采用100%纯棉面料，触感软糯透气，无化纤成分，373元定价符合纯棉阔腿裤的合理价值。",
       "visual_note": "宽松直筒廓形搭配抽绳设计，黑色垂坠质感好，兼具松弛街头感与日常高百搭度。",
-      "shanghai_advice": "纯棉阔腿裤透气性好，适合本周气温，搭配衬衫或卫衣均可，风格休闲。",
+      "shanghai_advice": "纯棉阔腿裤透气但无保暖层，本周低温易失温，建议换加绒裤装。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1022,7 +2358,7 @@
       ],
       "material_note": "灯芯绒面料具备复古绒感与微弹拉伸度，199元售价展现出极高性价比与扎实实穿度。",
       "visual_note": "经典直筒剪裁修饰腿型，深色绒面光泽细腻，视觉上自带秋冬温润的老钱复古氛围。",
-      "shanghai_advice": "灯芯绒长裤具备微保暖性，适合本周早晚温差，搭配薄外套效果佳。",
+      "shanghai_advice": "灯芯绒长裤具备复古绒感，保暖性优于普通棉裤，适合本周低温。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1050,7 +2386,7 @@
       ],
       "material_note": "面料质地挺括防风，用料扎实做工精细，399元定价在秋冬短夹克中性价比较高。",
       "visual_note": "翻领拉链短款剪裁十分干练，深色调高级沉稳，优化身形比例，呈现出利落通勤范。",
-      "shanghai_advice": "短款夹克防风挺括，适合本周作为外层防风，应对多变天气及降水概率。",
+      "shanghai_advice": "拉链短外套防风挺括，适合本周大风天气，内搭毛衣更保暖。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1074,12 +2410,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "100%山羊绒材质，绒面细腻亲肤软糯，499元能买到纯羊绒针织衫具有极高用料诚意。",
       "visual_note": "奶白色调温润高雅，半高领搭配短袖剪裁形成独特内搭比例，肩线顺滑，极简静奢感十足。",
-      "shanghai_advice": "羊绒短袖针织衫轻薄亲肤，适合本周作为内搭，避免直接单穿以防着凉。",
+      "shanghai_advice": "短袖羊绒衫虽材质珍贵但覆盖面积小，本周低温需外搭厚外套。",
       "ai_model": "gemini-3.8-flash",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1108,7 +2443,7 @@
       ],
       "material_note": "599元能买到纯山羊绒材质，在市面上极具性价比；虽克重偏轻薄，但亲肤度与基础保暖性远超同价位化纤。",
       "visual_note": "标准微宽松肩线与干净的浅灰调，两翻领高度适中不显臃肿，单穿或作为大衣内搭都自带高级静奢感。",
-      "shanghai_advice": "轻薄羊绒针织衫保暖适度，适合本周单穿或内搭，兼顾舒适与温度调节。",
+      "shanghai_advice": "纯羊绒针织衫亲肤保暖，适合做中层，外搭大衣应对本周低温。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1137,7 +2472,7 @@
       ],
       "material_note": "同样采用纯山羊绒面料，699元定价虽比套头款略高，但增加了半拉链五金与立领工艺，材质价值比依然在线。",
       "visual_note": "半拉链立领设计比传统圆领更具层次感，浅灰配色配合自然垂坠的衣身，能轻松穿出Clean Fit的松弛感。",
-      "shanghai_advice": "立领羊绒针织衫防风性较好，适合本周单穿，应对早晚微凉气温。",
+      "shanghai_advice": "立领羊绒衫防风保暖，适合本周寒冷天气，建议外搭大衣。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1160,11 +2495,12 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "99元定价性价比极高，虽为聚酯保暖复合面料，但防风耐磨且具备扎实的日常实用性。",
       "visual_note": "深藏青配色沉稳耐看，宽松收口束脚剪裁修饰腿型，兼具日系松弛感与都市基础实用度。",
-      "shanghai_advice": "防风保暖束脚裤保暖性过强，适合低温天气，本周气温偏高易闷热。",
+      "shanghai_advice": "防风束脚裤具备保暖复合面料，适合本周大风低温天气穿着。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-27 17:12 (UTC+8)"
     },
@@ -1192,7 +2528,7 @@
       ],
       "material_note": "采用轻量合成织物鞋面，搭载Gore-Tex防水薄膜与ACS底盘，兼顾全天候防护与支撑力。",
       "visual_note": "经典的Safari沙色与黑色交织，线条锐利流畅，机能风辨识度极高，百搭且层次分明。",
-      "shanghai_advice": "GTX徒步鞋防水性能优异，完美应对本周98%降水概率，适合雨天出行。",
+      "shanghai_advice": "GTX防水徒步鞋全天候防护，完美应对本周降水与低温天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-26 16:58 (UTC+8)"
     },
@@ -1220,7 +2556,7 @@
       ],
       "material_note": "鞋面大面积采用优质努布革（Nubuck）与钻石网眼拼接，辅以ABZORB缓震中底，用料诚意十足。",
       "visual_note": "沉稳的Wakame草木绿配色复古高级，鞋楦比例饱满，侧面Molded 'N' Logo极具质感。",
-      "shanghai_advice": "复古慢跑鞋透气舒适，适合本周日常穿搭，注意雨天路面湿滑需防滑。",
+      "shanghai_advice": "复古慢跑鞋用料扎实，适合本周上海日常穿搭，建议搭配休闲裤或工装裤。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-26 16:58 (UTC+8)"
     },
@@ -1248,7 +2584,7 @@
       ],
       "material_note": "抗debris网眼鞋面搭配耐磨TPU膜覆盖层，搭载Contagrip外底，机能属性拉满。",
       "visual_note": "标志性渐变熔岩红配色视觉冲击力极强，鞋楦线条流畅，极具未来主义的户外美学。",
-      "shanghai_advice": "越野鞋耐磨防滑，适合本周多雨天气，提供良好抓地力与防护。",
+      "shanghai_advice": "越野鞋机能属性强，适合本周上海多变天气，建议搭配防风裤装及夹克。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-26 16:58 (UTC+8)"
     },
@@ -1276,7 +2612,7 @@
       ],
       "material_note": "耐磨网眼结合无缝TPU薄膜，OrthoLite鞋垫与Quicklace快系系统，用料扎实高级。",
       "visual_note": "纯黑/幻影灰配色低调沉稳，鞋楦比例修长优雅，是近年来Clean Fit与机能风的绝对核心。",
-      "shanghai_advice": "机能鞋用料扎实，适合本周通勤，快系设计方便应对突发降雨。",
+      "shanghai_advice": "机能鞋用料高级，适合本周上海通勤，建议搭配休闲裤或工装裤。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-26 16:58 (UTC+8)"
     },
@@ -1299,11 +2635,12 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "采用加绒保暖面料，触感柔软厚实，兼顾优异的御寒性能与亲肤舒适度，耐洗耐穿。",
       "visual_note": "经典束脚版型，线条利落不臃肿，深色调百搭耐看，轻松塑造随性日常的街头运动风格。",
-      "shanghai_advice": "加绒运动裤保暖性过强，适合冬季，本周气温偏高穿着易出汗闷热。",
+      "shanghai_advice": "加绒运动裤保暖厚实，适合本周上海低温天气，建议搭配卫衣或针织衫。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-25 17:19 (UTC+8)"
     },
@@ -1331,7 +2668,7 @@
       ],
       "material_note": "采用环保可回收摇粒绒材质，质地轻盈且锁温保暖，日常打理便捷，兼顾环保理念与实用性价比。",
       "visual_note": "经典无领开衫设计，线条干练极简，黑色百搭且利落，作为中层叠穿极具层次感与都市机能风。",
-      "shanghai_advice": "摇粒绒开衫轻盈保暖，适合本周作为中间层或单穿，应对早晚温差。",
+      "shanghai_advice": "摇粒绒开衫轻盈锁温，适合本周上海作为中层保暖，建议搭配长裤及风衣。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-25 17:19 (UTC+8)"
     },
@@ -1353,12 +2690,10 @@
         "松弛街头",
         "复古运动"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "合成革与网眼鞋面，大面积印花工艺细腻，搭载抓地橡胶大底与专业缓震科技，运动性能与轻量化兼备。",
       "visual_note": "低帮鞋楦流线感极强，亮眼明快的橙色与火焰艺术印花视觉冲击力十足，日常出街吸睛度与搭配张力拉满。",
-      "shanghai_advice": "篮球鞋缓震透气，适合本周日常运动或休闲，注意雨天防滑。",
+      "shanghai_advice": "网眼透气鞋面无法抵御7-9℃寒风，建议搭配厚袜或换穿保暖靴款。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-25 17:19 (UTC+8)"
     },
@@ -1380,12 +2715,10 @@
         "都市机能",
         "松弛街头"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "合成革鞋面融入大面积金属银涂层，搭载Lightstrike Pro缓震中底与反光细节，工艺精湛且极具未来感。",
       "visual_note": "鞋型流线前卫，标志性迷彩暗纹与银色金属质感碰撞出强烈的机能赛博美学，极具视觉辨识度与搭配爆发力。",
-      "shanghai_advice": "联名运动鞋造型独特，适合本周搭配，注意银色涂层雨天易脏需打理。",
+      "shanghai_advice": "合成革运动鞋缺乏保暖性，低温下脚部易受寒，建议搭配厚袜或换穿靴子。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-25 17:19 (UTC+8)"
     },
@@ -1408,11 +2741,12 @@
         "质感基础"
       ],
       "metric_tags": [
-        "防水耐造"
+        "防水耐造",
+        "上海适穿"
       ],
       "material_note": "具备防泼水与防风功能的轻量羽绒填充，实用性与保暖性兼备，做工扎实耐造，虽1802元定价略高但品质对得起价格。",
       "visual_note": "全黑长款连帽廓形极简克制，隐形门襟与立领连帽设计干净利落，几乎不挑身材，是冬季通勤的万能质感外套。",
-      "shanghai_advice": "长款羽绒服保暖性过强，适合严寒天气，本周气温偏高穿着过于厚重。",
+      "shanghai_advice": "长款羽绒防风保暖，完美应对本周寒冷大风天气，是户外首选外套。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-25 17:19 (UTC+8)"
     },
@@ -1440,7 +2774,7 @@
       ],
       "material_note": "采用GORE-TEX防水薄膜与耐磨合成织物鞋面，搭配快拆鞋带系统与Contagrip大底，全天候机能属性拉满。",
       "visual_note": "经典XT-6流线型鞋楦，低饱和冰川粉与黑色的撞色极具视觉张力，兼具硬核户外感与时髦街头属性。",
-      "shanghai_advice": "GTX跑鞋防水透气，适合本周多雨天气，提供全天候防护与舒适脚感。",
+      "shanghai_advice": "GTX防水透气且包裹性强，适合雨天防风，建议搭配厚袜提升保暖度。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-24 18:30 (UTC+8)"
     },
@@ -1464,12 +2798,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "68%纯棉为主要面料，余下为聚酰胺与弹性纤维，天然棉料占比高，手感柔软且有轻微弹性。",
       "visual_note": "宽松版型配合大面积刺绣补丁，肩线自然下垂，黑色基调搭配白色刺绣，街头感十足。",
-      "shanghai_advice": "棉质衬衫柔软透气，适合本周单穿或内搭，风格休闲且适应性强。",
+      "shanghai_advice": "单层棉衬衫保暖不足，仅适合作为内搭，需外穿厚外套以抵御寒风。",
       "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
       "added_at": "2026-11-24 18:30 (UTC+8)"
     },
@@ -1498,7 +2831,7 @@
       ],
       "material_note": "采用100%厚棉面料，厚实且具一定弹性，纯天然纤维提供良好保暖与透气。",
       "visual_note": "宽松圆领设计，金黄与暗黄拼接形成复古配色，胸前大号刺绣字样提升街头辨识度。",
-      "shanghai_advice": "厚棉卫衣保暖适度，适合本周单穿，应对早晚微凉及日间温和气温。",
+      "shanghai_advice": "厚棉卫衣保暖性佳，适合作为中间层叠穿，外搭防风外套效果更佳。",
       "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
       "added_at": "2026-11-24 18:30 (UTC+8)"
     },
@@ -1522,12 +2855,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "89%纯棉为主体，11%聚酰胺提升耐磨与形状保持，天然面料占比高，舒适透气。",
       "visual_note": "柔粉底色配以细致狗形刺绣，版型宽松略带垂感，色彩清新且易于日常混搭。",
-      "shanghai_advice": "纯棉T恤透气舒适，适合本周作为内搭，避免直接单穿以防早晚着凉。",
+      "shanghai_advice": "棉质T恤过于单薄，无法抵御低温，仅建议作为贴身打底内搭使用。",
       "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
       "added_at": "2026-11-24 18:30 (UTC+8)"
     },
@@ -1550,11 +2882,12 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "采用摇粒绒内衬与化纤混纺面料，防风保暖性佳，149元定价极具性价比与实用价值。",
       "visual_note": "束脚利落剪裁配合深沉藏青配色，下摆螺纹包裹到位，整体视觉饱满且松弛适度。",
-      "shanghai_advice": "加绒运动裤保暖性过强，适合冬季，本周气温偏高穿着易闷热不适。",
+      "shanghai_advice": "摇粒绒内衬防风保暖，适合本周低温天气，建议外搭防风外套锁温。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1582,7 +2915,7 @@
       ],
       "material_note": "采用合成材质与织物鞋面，搭载Gore-Tex防水透气膜及Quicklace快速系带系统，用料扎实机能性强。",
       "visual_note": "修长流线型越野跑鞋楦，白胡椒与鼠尾草绿拼接高级耐看，兼顾日常Clean Fit与户外机能感。",
-      "shanghai_advice": "GTX越野鞋防水性能佳，适合本周高降水概率，提供可靠雨天防护。",
+      "shanghai_advice": "GTX防水机能鞋适合雨雪大风天，建议搭配厚袜以增强足部保暖性。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1605,12 +2938,11 @@
         "都市机能"
       ],
       "metric_tags": [
-        "天然面料",
-        "上海适穿"
+        "天然面料"
       ],
       "material_note": "全棉材质打造，面料挺括有骨感，配合侧边拉链与多片拼接工艺，在467元价位段诚意较足。",
       "visual_note": "建筑感宽腿廓形剪裁利落，大地深棕色调高级沉稳，视觉拉长腿部比例，街头氛围浓厚。",
-      "shanghai_advice": "全棉工装裤挺括透气，适合本周日常穿搭，风格硬朗且适应性强。",
+      "shanghai_advice": "全棉工装裤透气但防风性弱，低温下易受寒，建议内搭保暖裤或选加绒款。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1637,7 +2969,7 @@
       ],
       "material_note": "HEATTECH吸湿发热科技化纤面料，轻薄贴身且锁温性佳，79元定价极具性价比。",
       "visual_note": "纯净白色搭配利落V领剪裁，九分袖设计方便叠穿露不出袖口，贴合身形不显臃肿。",
-      "shanghai_advice": "HEATTECH打底衫轻薄锁温，适合本周作为内搭，调节体温舒适度高。",
+      "shanghai_advice": "HEATTECH发热打底轻薄锁温，适合作为贴身内搭，外穿厚外套即可。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1666,7 +2998,7 @@
       ],
       "material_note": "防风防泼水机能化纤面料，耐磨抗造且易打理，234元定价功能与价格匹配度高。",
       "visual_note": "米白浅灰色调清爽百搭，腰部织带调节扣与微束脚版型干净利落，日常实穿度极高。",
-      "shanghai_advice": "防泼水休闲裤机能性强，适合本周多雨天气，易打理且防护性好。",
+      "shanghai_advice": "防风防泼水机能面料，有效抵御寒风雨水，适合本周恶劣天气出行。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1689,11 +3021,12 @@
         "极简通勤"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "内里采用起毛加绒设计，兼顾保暖与弹力拉伸，249元定价性价比突出，基础实用。",
       "visual_note": "直筒剪裁修饰腿型，卡其配色经典干练，垂坠感适中，极具日常通勤百搭属性。",
-      "shanghai_advice": "加绒暖裤保暖性过强，适合低温天气，本周气温偏高穿着易出汗。",
+      "shanghai_advice": "加绒暖裤适合本周低温，建议搭配防风外套抵御寒风。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1715,12 +3048,11 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "天然面料",
-        "上海适穿"
+        "天然面料"
       ],
       "material_note": "采用纯棉水洗牛仔布，质感扎实硬挺，耐磨耐穿，587元对于重工艺设计款定价合理。",
       "visual_note": "立领拉链结合独特的胸前军装横向扣带，水洗做旧蓝极具视觉张力与复古帅气廓形。",
-      "shanghai_advice": "牛仔夹克厚度适中，适合上海11-22℃气温，早晚微凉时单穿或内搭均舒适。",
+      "shanghai_advice": "牛仔夹克厚度不足，本周上海寒冷，建议作为内搭或换厚大衣。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-23 16:22 (UTC+8)"
     },
@@ -1744,12 +3076,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "采用纯棉面料，透气亲肤且具备一定挺括感，267元定价在快时尚中材质诚意较足。",
       "visual_note": "深棕大地色高级耐看，纵向拼接线强化垂坠感，阔腿抽绳版型兼具松弛与利落。",
-      "shanghai_advice": "纯棉阔腿裤透气亲肤，适合本周温和气温，搭配长袖衬衫或卫衣即可直接出门。",
+      "shanghai_advice": "纯棉休闲裤保暖性弱，本周气温低，建议更换加绒或厚款裤装。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1777,7 +3108,7 @@
       ],
       "material_note": "采用工程网眼鞋面透气舒适，搭载Infinion高回弹中底与TPU支撑，兼具轻量化与缓震机能。",
       "visual_note": "流畅的流线型鞋楦搭配撞色大底，白色基调点缀亮橙，视觉层次丰富且充满活力。",
-      "shanghai_advice": "网眼跑鞋透气轻便，适合上海本周舒适气温，日常通勤或运动皆宜，无需额外保暖。",
+      "shanghai_advice": "跑鞋透气轻便，适合日常通勤，注意雨天防滑及脚部保暖。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1805,7 +3136,7 @@
       ],
       "material_note": "合成与织物鞋面结合Gore-Tex防水薄膜，搭配金属孔眼与快拆系带系统，耐磨实用。",
       "visual_note": "经典窄长鞋楦与银白拼接线条，呈现强烈的未来感机能美学，日常搭配辨识度极高。",
-      "shanghai_advice": "GTX防水鞋适合本周高降水概率，鞋面透气性尚可，应对上海多变天气非常实用。",
+      "shanghai_advice": "GTX防水鞋适合本周高降水概率，有效防雨且保暖性较好。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1833,7 +3164,7 @@
       ],
       "material_note": "采用皮革鞋面拼接TPU支撑眼扣，搭配可视化Air Max气垫与耐磨橡胶大底，整体质感扎实且具备不错的耐造度。",
       "visual_note": "经典Air Max 90鞋型，中性沉稳的Medium Olive橄榄绿配色，层次丰富，完美契合当下流行的山系与工装风格。",
-      "shanghai_advice": "皮革拼接休闲鞋质感扎实，适合上海本周气温，搭配长裤可应对早晚温差及降雨。",
+      "shanghai_advice": "皮革鞋面耐脏耐磨，适合本周出行，建议搭配厚袜保暖。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1860,7 +3191,7 @@
       ],
       "material_note": "采用三层KingKnit轻量编织鞋面，搭配双层Air Zoom缓震气垫与蜂窝状全掌纹路，科技配置诚意满满。",
       "visual_note": "流线型低帮鞋楦，亮眼的极光蓝与黑色交织出极强的未来科技感，鞋舌金色皇冠Logo点缀提升视觉辨识度。",
-      "shanghai_advice": "编织篮球鞋透气性好，适合上海本周舒适气温，运动或休闲场合均可直接穿着出门。",
+      "shanghai_advice": "编织鞋面透气，适合运动，但雨天需注意防滑及保持干燥。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1883,12 +3214,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "100%纯棉重磅牛仔面料，水洗纹理自然肌理感强，耐磨挺括且天然舒适。",
       "visual_note": "道袍式交叉绑带设计打破传统牛仔外套框架，落肩宽大廓形展现极强街头松弛感。",
-      "shanghai_advice": "重磅牛仔外套挺括耐磨，适合上海11-22℃气温，作为薄外套单穿或叠搭均合适。",
+      "shanghai_advice": "牛仔外套防风性一般，本周寒冷，建议内搭厚毛衣或换羽绒。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1912,12 +3242,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "选用水洗纯棉面料，触感轻盈柔软，透气吸汗且亲肤感佳，适合一年四季穿搭。",
       "visual_note": "浅灰米调低饱和色彩，松紧腰带与微锥宽松剪裁结合，垂坠自然且兼顾日常实用性。",
-      "shanghai_advice": "水洗棉休闲裤轻盈透气，适合上海本周气温，搭配长袖上衣即可应对日常出行。",
+      "shanghai_advice": "水洗棉裤轻薄透气，不适合本周低温，建议搭配加绒打底。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1946,7 +3275,7 @@
       ],
       "material_note": "防缩水处理羊毛面料支持居家机洗，301元能买到纯羊毛中粗针织，性价比极高。",
       "visual_note": "经典花灰配色质感高级，正肩微宽松版型不挑身材，领口罗纹扎实，日常百搭。",
-      "shanghai_advice": "中粗针织羊毛毛衣保暖适中，适合上海早晚微凉时段，内搭T恤或单穿皆宜。",
+      "shanghai_advice": "羊毛毛衣保暖性好，适合本周叠穿，建议外搭防风大衣。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1973,7 +3302,7 @@
       ],
       "material_note": "全Flyknit飞线编织鞋面配粗线打孔与抽绳系统，搭配异形发泡中底，透气且科技感十足。",
       "visual_note": "黑灰暗调基底融入荧光缝线，圆润微隆的中底线条搭配袜套式鞋楦，充满未来机能感。",
-      "shanghai_advice": "Flyknit编织鞋透气轻盈，适合上海本周舒适气温，日常穿搭灵活，无需额外保暖措施。",
+      "shanghai_advice": "飞织鞋透气舒适，适合日常，雨天需注意鞋面防水处理。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -1996,11 +3325,12 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "内里仿羊羔绒聚酯加绒面料，保暖软糯；149元极致性价比完美弥补化纤材质缺点。",
       "visual_note": "复古深绿基调搭配侧边白线，垂坠宽腿阔腿版型拉长腿部线条，营造慵懒松弛街头感。",
-      "shanghai_advice": "加绒运动裤保暖性过强，上海本周最高22℃时穿着会闷热，建议气温更低时再穿。",
+      "shanghai_advice": "仿羊羔绒加绒裤保暖性强，非常适合本周上海低温天气。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2029,7 +3359,7 @@
       ],
       "material_note": "采用100%高海拔安第斯纯羊毛织造，用料扎实丰盈，保暖性极佳，468元价格性价比突出。",
       "visual_note": "经典棕白横条纹配色，微落肩宽松版型搭配粗针罗纹领口，呈现温润自然的松弛质感。",
-      "shanghai_advice": "安第斯羊毛毛衣保暖极佳，适合上海本周低温时段，建议作为内搭或早晚穿着。",
+      "shanghai_advice": "安第斯羊毛厚实保暖，适合本周寒冷天气，建议外搭防风外套。",
       "ai_model": "gemini-3.6-flash",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2052,11 +3382,12 @@
         "复古运动"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "采用仿羊羔绒加绒设计，内里保暖舒适，化纤混纺面料扎实耐磨，性价比高。",
       "visual_note": "直筒宽腿版型带有侧拼线装饰，视觉上拉长腿部线条，复古运动风格浓郁。",
-      "shanghai_advice": "仿羊羔绒加绒裤过于保暖，上海本周气温较高时穿着易出汗，建议深秋或冬季使用。",
+      "shanghai_advice": "加绒宽腿裤保暖舒适，适合本周低温，建议搭配厚底鞋。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2085,7 +3416,7 @@
       ],
       "material_note": "选用高密度功能性化纤面料，具备出色的防泼水与防风性能，轻量化且便于收纳。",
       "visual_note": "经典的连帽风衣廓形，剪裁利落流畅，深海军蓝配色低调沉稳，百搭且不挑人。",
-      "shanghai_advice": "防泼水夹克轻便防风，完美应对上海本周高降水概率，作为外层防护非常合适。",
+      "shanghai_advice": "防泼水夹克适合本周多雨天气，轻便防风，建议内搭保暖层。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2108,11 +3439,12 @@
         "都市机能"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "内里搭载优衣库标志性HEATTECH发热纤维，兼顾卓越保暖性与细腻亲肤触感。",
       "visual_note": "纯色简约设计，指尖特殊触屏材质处理不突兀，深灰色系沉稳大方且极具实用性。",
-      "shanghai_advice": "HEATTECH手套保暖性过强，上海本周最高22℃时佩戴会过热，建议气温低于10℃时再穿。",
+      "shanghai_advice": "HEATTECH手套保暖防风，适合本周寒冷天气，触屏设计实用。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2135,11 +3467,12 @@
         "都市机能"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "运用HEATTECH发热保暖科技结合防风材质，指尖特殊处理支持触屏，兼顾温度与便利度。",
       "visual_note": "军绿色低调沉稳，剪裁贴合手部轮廓，没有多余赘饰，属于百搭实用的冬日配饰。",
-      "shanghai_advice": "防风触屏手套适合寒冷天气，上海本周气温温和，佩戴会感到闷热，暂不建议直接穿。",
+      "shanghai_advice": "防风触屏手套适合本周低温，有效抵御寒风，建议常备。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2162,12 +3495,11 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "采用质地柔软且带有微弱人字纹的弹力针织面料，穿着舒适度极佳，兼顾工装外观与运动感。",
       "visual_note": "宽松的直筒版型搭配松紧腰绳，修饰腿型之余自带慵懒随性的街头调性，深色沉稳好搭。",
-      "shanghai_advice": "弹力工装裤舒适透气，适合上海本周气温，搭配卫衣或衬衫可应对日常通勤需求。",
+      "shanghai_advice": "弹力工装裤较薄，本周气温低，建议内搭保暖裤或换厚款。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2190,11 +3522,12 @@
         "都市机能"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "搭载HEATTECH蓄热保暖科技与防风外层，指尖触屏导电布设计实用，性价比表现优异。",
       "visual_note": "全黑色调百搭内敛，版型立体贴手，能够完美融入各类都市极简或机能风格的日常造型。",
-      "shanghai_advice": "蓄热保暖手套适合低温环境，上海本周气温较高，佩戴会不适，建议深秋后再使用。",
+      "shanghai_advice": "蓄热防风手套适合本周寒冷天气，兼顾保暖与操作便利性。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-22 15:35 (UTC+8)"
     },
@@ -2222,7 +3555,7 @@
       ],
       "material_note": "透气网眼鞋面搭配大面积合成革与反光线条加固，搭载ABZORB缓震中底，用料扎实耐造。",
       "visual_note": "流线型鞋楦搭配黑银金属色拼接，兼具浓郁的千禧复古运动风与现代都市机能感，日常百搭。",
-      "shanghai_advice": "机能跑鞋透气耐造，适合上海本周舒适气温，搭配休闲裤即可应对日常出行。",
+      "shanghai_advice": "机能跑鞋耐造防滑，适合本周出行，建议搭配防水袜。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2250,7 +3583,7 @@
       ],
       "material_note": "采用优质麂皮与网眼拼接鞋面，内衬皮革，搭配金属鞋眼及联名鞋舌，质感扎实且耐造。",
       "visual_note": "浓郁的复古户外配色，鞋楦饱满硬朗，标志性三条杠与Brain Dead细节极具辨识度。",
-      "shanghai_advice": "麂皮徒步鞋质感扎实，适合上海本周气温，搭配长裤可应对多变天气及轻度户外。",
+      "shanghai_advice": "麂皮网眼拼接透气适中，适合本周凉爽微风天气直接穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2279,7 +3612,7 @@
       ],
       "material_note": "合成革与网眼鞋面，搭载Quicklace快速系带系统、OrthoLite鞋垫与AGILE底盘，用料专业。",
       "visual_note": "经典的流线型鞋身结构，珍珠蓝与灰白色调高级清爽，机能美学与日常百搭完美平衡。",
-      "shanghai_advice": "机能运动鞋透气支撑好，适合上海本周气温，日常通勤或休闲场合均可直接穿着。",
+      "shanghai_advice": "合成革网眼鞋面透气性好，搭配长裤适合上海当前气温出行。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2306,7 +3639,7 @@
       ],
       "material_note": "融合麂皮与网眼鞋面，配以皮革内衬及金属鞋带扣，Brain Dead联名字面与材质细节相当扎实。",
       "visual_note": "户外鞋楦极具山系解构美感，独特的毛呢质感鞋面与锯齿大底层次分明，辨识度与搭配性兼具。",
-      "shanghai_advice": "联名户外鞋用料考究，适合上海本周气温，搭配休闲装可应对日常出行及小雨天气。",
+      "shanghai_advice": "麂皮与网眼材质兼顾保暖与透气，适合本周上海凉爽天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2333,7 +3666,7 @@
       ],
       "material_note": "合成革鞋面搭载GORE-TEX防水薄膜，配合Quicklace快速系带系统与Mud Contagrip大底，用料顶级。",
       "visual_note": "修长硬朗的鞋楦线条，全黑低调配色交织出极强的机能质感，完美游走于山野与都市街头之间。",
-      "shanghai_advice": "GTX全天候机能鞋防水性能顶级，完美应对上海本周98%降水概率，强烈推荐。",
+      "shanghai_advice": "GTX防水膜应对降水概率高，合成革鞋面适合上海湿冷天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2360,7 +3693,7 @@
       ],
       "material_note": "轻量透气网眼鞋面搭配加厚TPU眼扣与缓震大底，工艺扎实，兼顾舒适脚感与现代机能质感。",
       "visual_note": "流畅饱满的流线型鞋楦搭配数字雾蓝渐变配色，极具未来科技感，日常Clean Fit搭配极佳。",
-      "shanghai_advice": "科技跑鞋轻量透气，适合上海本周舒适气温，日常运动或休闲穿搭皆宜，无需额外保暖。",
+      "shanghai_advice": "轻量网眼鞋面透气舒适，适合本周上海10度左右气温穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2386,7 +3719,7 @@
       ],
       "material_note": "采用合成皮革与网眼拼接鞋面，标志性可视大容量Air Max气垫组合，用料扎实且层次丰富。",
       "visual_note": "经典的渐变侧面线条与铬黄色点缀形成强烈视觉反差，人体肋骨仿生学鞋楦极具辨识度与复古张力。",
-      "shanghai_advice": "复古气垫鞋层次丰富，适合上海本周气温，搭配牛仔裤或工装裤可应对日常出行。",
+      "shanghai_advice": "合成革网眼拼接层次丰富，适合上海本周凉爽微风天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2414,7 +3747,7 @@
       ],
       "material_note": "奢华的麂皮与高强度网眼拼接，搭配真皮内衬与金属鞋眼，用料考究且具备顶级户外工艺质感。",
       "visual_note": "深蓝绿色调极具山系美学，重组解构的户外鞋楦搭配联名细节，完美平衡街头潮流与专业徒步性能。",
-      "shanghai_advice": "奢华徒步鞋质感顶级，适合上海本周气温，搭配休闲裤可应对多变天气及户外场景。",
+      "shanghai_advice": "麂皮网眼拼接质感扎实，适合上海本周10度左右气温。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2442,7 +3775,7 @@
       ],
       "material_note": "采用定番摇粒绒化纤材质，虽然并非天然面料，但面料扎实抗风，在这个价位段具备极高的保暖实用价值。",
       "visual_note": "半开领设计富有层次，深色调沉稳百搭，微宽松版型包容性强，单穿或叠穿都能展现利落的都市休闲感。",
-      "shanghai_advice": "摇粒绒套头衫抗风保暖，适合上海本周早晚微凉时段，作为内搭或单穿均舒适。",
+      "shanghai_advice": "摇粒绒抗风保暖，适合上海本周最低2度时的内搭或单穿。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2471,7 +3804,7 @@
       ],
       "material_note": "精选优质纯棉经过双面磨毛工艺处理，表面呈现细腻绒感，触感软糯温润，保暖性与亲肤度远超普通棉衬衫。",
       "visual_note": "标准常规版型剪裁克制，深海军蓝配色低调内敛，单穿显干练，展现出一种不费力的日系极简高级感。",
-      "shanghai_advice": "磨毛法兰绒衬衫保暖亲肤，适合上海本周气温，单穿或作为内搭均可应对早晚温差。",
+      "shanghai_advice": "磨毛法兰绒触感温润，适合上海本周凉爽天气作为内搭。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2499,7 +3832,7 @@
       ],
       "material_note": "鞋面采用帆布与优质皮革拼接，兼顾了轻量透气性与侧向支撑力，橡胶大底耐磨防滑，整体做工扎实可靠。",
       "visual_note": "鞋楦修长流畅，白蓝经典撞色清爽耐看，大侧标N字极具辨识度，完美契合当下流行的Clean Fit日常百搭风格。",
-      "shanghai_advice": "帆布皮革拼接鞋透气支撑好，适合上海本周舒适气温，日常休闲穿搭灵活且舒适。",
+      "shanghai_advice": "帆布皮革拼接透气支撑好，适合上海本周日常通勤穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2528,7 +3861,7 @@
       ],
       "material_note": "选用优质绵羊毛材质，触感软糯厚实，兼具优秀的保暖性能与极高的质价比。",
       "visual_note": "高领门襟与立体廓形剪裁利落，米白色调温润高级，具备极强的大牌静奢既视感。",
-      "shanghai_advice": "绵羊毛开衫软糯厚实，适合上海本周低温时段，建议作为外层或内搭应对早晚微凉。",
+      "shanghai_advice": "绵羊毛立领开衫保暖适中，适合上海本周10度左右气温。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2556,7 +3889,7 @@
       ],
       "material_note": "网眼布与合成革拼接鞋面，搭载经典 ABZORB 中底，兼顾透气轻量与舒适脚感。",
       "visual_note": "大地色系蘑菇灰配色复古百搭，鞋楦线条流畅，完美契合时下流行的 Clean Fit 风格。",
-      "shanghai_advice": "透气网面适合本周温和气温，搭配长袖衬衫或卫衣即可直接出门。",
+      "shanghai_advice": "网眼合成革拼接透气轻量，适合上海本周凉爽微风天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2585,7 +3918,7 @@
       ],
       "material_note": "选用轻量化羊毛混纺面料，兼顾了羊毛的天然温润触感与基础针织的轻盈度，性价比和质感均表现优秀。",
       "visual_note": "经典基础圆领卫衣版型，剪裁利落纯粹，百搭的深色系呈现出低调内敛的日系极简通勤美学。",
-      "shanghai_advice": "轻量羊毛混纺厚度适中，契合11-22℃区间，单穿或内搭均舒适。",
+      "shanghai_advice": "羊毛混纺轻盈温润，适合上海本周作为打底衫穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2612,7 +3945,7 @@
       ],
       "material_note": "采用透气网眼鞋面结合TPU支撑笼与皮革鞋头，辅以全掌缓震科技，用料扎实且兼顾专业运动性能。",
       "visual_note": "亮眼的橙黄与绿松石色撞色极具辨识度，低帮流线型鞋楦比例犀利，整体充满强烈的速度感与机能美学。",
-      "shanghai_advice": "透气网眼鞋面利于排汗，适合本周温和天气，搭配休闲裤装即可。",
+      "shanghai_advice": "透气网眼结合皮革鞋头，适合上海本周运动或日常出行。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2641,7 +3974,7 @@
       ],
       "material_note": "精选高支棉混纺，含少量弹性纤维提升垂感与舒适度，天然面料比例高。",
       "visual_note": "宽腿剪裁配抽绳腰头，垂坠感强，深炭灰色调低调高级，适合日常通勤。",
-      "shanghai_advice": "高支棉混纺垂感好，厚度适中，适合本周气温，搭配卫衣或衬衫。",
+      "shanghai_advice": "棉混纺垂感好，适合搭配风衣或夹克应对上海本周气温。",
       "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2665,11 +3998,12 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "使用细羊毛高支纱线，100%天然羊毛，柔软保暖且手感细腻，无化纤掺杂。",
       "visual_note": "圆领简约，略修身版型，灰色低调配色，质感细腻，适合层次叠穿。",
-      "shanghai_advice": "细羊毛毛衣保暖性较强，今日最高22.6℃单穿易热，建议作内搭。",
+      "shanghai_advice": "细羊毛柔软保暖，适合上海本周早晚温差大时穿着。",
       "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2693,11 +4027,12 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "主体为棉纤混纺，内里加绒起毛，兼具天然棉的舒适与合成绒的保暖。",
       "visual_note": "弹力面料贴合腿型，深灰色配加绒内里，版型修身且保暖，适合日常。",
-      "shanghai_advice": "内里加绒保暖性过强，今日最高22.6℃穿着会闷热，建议降温时穿。",
+      "shanghai_advice": "加绒保暖长裤适合上海本周最低2度时的御寒需求。",
       "ai_model": "openai/gpt-oss-120b (纯文本兜底)",
       "added_at": "2026-11-21 15:47 (UTC+8)"
     },
@@ -2721,11 +4056,12 @@
       ],
       "metric_tags": [
         "防水耐造",
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "采用无缝热压工艺减少跑绒，外层具备防泼水功能，填充优质羽绒，兼顾轻量化与扎实的物理保暖性能。",
       "visual_note": "中长款连帽廓形利落干练，纯色极简设计没有多余累赘，视觉上沉稳大气，百搭且不挑身材。",
-      "shanghai_advice": "羽绒大衣保暖性能优秀，今日最高22.6℃穿着过于厚重，建议备用。",
+      "shanghai_advice": "无缝羽绒大衣防风保暖，适合上海本周降水概率高时穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2753,7 +4089,7 @@
       ],
       "material_note": "透气网眼鞋面搭配合成革与麂皮质感拼接，搭载标志性ABZORB缓震中底，用料扎实且兼顾脚感与支撑力。",
       "visual_note": "浓郁的复古机能鞋楦比例，深咖与海军蓝撞色层次丰富，完美契合当下流行的Clean Fit山系风格。",
-      "shanghai_advice": "网眼拼接透气性好，适合本周温和气温，搭配长袖上衣即可出门。",
+      "shanghai_advice": "网眼麂皮拼接透气扎实，适合上海本周凉爽微风天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2776,11 +4112,12 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "防水耐造"
+        "防水耐造",
+        "上海适穿"
       ],
       "material_note": "鞋面由麂皮与皮革拼接，搭载infiniFOAM中底及ContaGrip橡胶大底，兼顾触感质感与抓地耐磨性。",
       "visual_note": "高饱和度黄黑撞色极具视觉张力，齿轮状厚底与一脚蹬鞋型兼具户外机能感与极佳的日常辨识度。",
-      "shanghai_advice": "抓绒内里保暖性强，今日最高22.6℃穿着易出汗，建议低温时穿。",
+      "shanghai_advice": "麂皮皮革拼接质感好，适合上海本周日常休闲出行。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2803,11 +4140,12 @@
         "质感基础"
       ],
       "metric_tags": [
-        "高性价比"
+        "高性价比",
+        "上海适穿"
       ],
       "material_note": "采用无缝压胶工艺减少钻绒，充绒量扎实，防风防水机能布料与内部羽绒黄金组合，保暖性能优秀。",
       "visual_note": "中长款直筒廓形利落干练，去除了传统羽绒服的臃肿感，深灰色调低调内敛，兼顾商务通勤与日常休闲。",
-      "shanghai_advice": "连帽羽绒大衣充绒扎实，今日最高22.6℃穿着过于厚重，建议备用。",
+      "shanghai_advice": "连帽羽绒防风防水，适合上海本周降水概率高时穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2834,7 +4172,7 @@
       ],
       "material_note": "优质麂皮与真皮拼接鞋面，搭配标志性手工感车线细节，用料扎实且联名工艺水准极高。",
       "visual_note": "修长低帮马拉松鞋楦比例极佳，奶白与浅棕撞色高级克制，兼具复古运动与静奢质感。",
-      "shanghai_advice": "麂皮材质透气适中，适合本周温和气温，搭配休闲裤装即可出门。",
+      "shanghai_advice": "麂皮真皮拼接质感高级，适合上海本周凉爽天气穿着。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2861,7 +4199,7 @@
       ],
       "material_note": "织物与合成材质鞋面，配备快速系带系统、Advanced Chassis底盘及Contagrip耐磨大底，功能性强。",
       "visual_note": "流线型越野轮廓搭配深灰黑渐变编织纹理，机能感纯粹利落，适配都市户外与暗黑穿搭。",
-      "shanghai_advice": "机能织物鞋面透气性好，适合本周气温，搭配卫衣或衬衫均合适。",
+      "shanghai_advice": "机能织物鞋面功能性强，适合上海本周多雨天气出行。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2889,7 +4227,7 @@
       ],
       "material_note": "采用优质鳄鱼纹压花皮革鞋面，内衬皮革包裹，搭配复古生胶大底与精细车缝线，用料考究。",
       "visual_note": "修长优雅的经典鞋楦，深绿与水晶蓝皮革碰撞复古生胶底，尽显高级静奢美学与质感层次。",
-      "shanghai_advice": "皮革鞋面质感扎实，适合本周温和气温，搭配牛仔裤或休闲裤。",
+      "shanghai_advice": "压花皮革内衬包裹好，适合上海本周凉爽微风天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2912,11 +4250,12 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "防水耐造"
+        "防水耐造",
+        "上海适穿"
       ],
       "material_note": "采用优质防水麂皮鞋面拼接，内衬保暖抓绒与质感内里，搭载InfiniFOAM泡棉中底与全地形大底，兼顾防水与御寒性能。",
       "visual_note": "珍珠蓝黑配色高级耐看，一脚蹬懒人结构搭配锯齿状厚底，线条利落且极具户外机能感，日常百搭不沉闷。",
-      "shanghai_advice": "雪地鞋内衬保暖抓绒，今日最高22.6℃穿着闷热，建议深冬穿着。",
+      "shanghai_advice": "防水麂皮抓绒内里，适合上海本周湿冷及降水天气。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2944,7 +4283,7 @@
       ],
       "material_note": "选用优质纯棉法兰绒面料，经过特殊双面磨毛工艺处理，触感软糯亲肤，天然材质兼具良好的保暖与透气性。",
       "visual_note": "利落的立领设计替代传统翻领，带来东方禅意与极简通勤感，纯净白色百搭纯粹，版型规整挺括。",
-      "shanghai_advice": "磨毛纯棉衬衫厚度适中，契合11-22℃区间，单穿或内搭均舒适。",
+      "shanghai_advice": "磨毛纯棉保暖透气，适合上海本周作为内搭或单穿。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -2972,7 +4311,7 @@
       ],
       "material_note": "鞋面采用合成革与大面积透气网布拼接，搭载经典ABZORB缓震中底与橡胶大底，脚感舒适，做工扎实。",
       "visual_note": "白银黑配色极具千禧年代复古跑鞋美学，鞋楦修长流畅，侧边N字与银色线条层次丰富，Clean Fit风格天花板。",
-      "shanghai_advice": "网布拼接透气性好，适合本周温和气温，搭配长袖上衣即可出门。",
+      "shanghai_advice": "合成革网布拼接舒适，适合上海本周日常通勤穿着。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3000,7 +4339,7 @@
       ],
       "material_note": "轻量化高强度纺织鞋面与顶级碳板缓震科技，融合前沿解构工艺，材质与科技溢价极高。",
       "visual_note": "银灰色半透明流线鞋楦配合夸张厚底，未来感与专业跑步美学兼具，视觉极具冲击力。",
-      "shanghai_advice": "轻量化纺织鞋面透气，适合本周气温，搭配运动裤或休闲裤即可。",
+      "shanghai_advice": "轻量化纺织鞋面透气，适合上海本周运动或日常出行。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3028,7 +4367,7 @@
       ],
       "material_note": "多层合成革与织物拼接鞋面，搭载QuickLace快速系带系统与Agile底盘，耐磨实用。",
       "visual_note": "黑红渐变配色极具侵略性，流线型鞋楦搭配复杂的机能线条，山系硬汉风格拉满。",
-      "shanghai_advice": "合成革与织物拼接透气适中，适合本周气温，搭配卫衣或衬衫。",
+      "shanghai_advice": "合成革织物拼接耐磨，适合上海本周户外徒步或出行。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3055,7 +4394,7 @@
       ],
       "material_note": "轻量化机能织物鞋面结合Lightstrike缓震中底，联名工艺细节到位，但面料偏薄且无防水涂层。",
       "visual_note": "大地棕灰配珍珠金属色三道杠极具高级感，低帮竞速鞋楦凌厉修长，潮流辨识度与百搭度俱佳。",
-      "shanghai_advice": "机能织物鞋面轻薄透气，适合本周气温，但无防水涂层需注意雨天。",
+      "shanghai_advice": "机能织物鞋面轻薄，适合上海本周运动或日常出行。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3082,7 +4421,7 @@
       ],
       "material_note": "搭载GORE-TEX防水膜与高强度合成织物，配合金属鞋眼及Quicklace快穿系统，硬核用料匹配定价。",
       "visual_note": "黑银经典配色冷冽犀利，鞋身骨架拼接层次丰富，修长越野鞋楦完美契合都市机能与Clean Fit。",
-      "shanghai_advice": "GORE-TEX防水膜适合高降水概率，鞋面透气适中，本周可穿。",
+      "shanghai_advice": "GORE-TEX防水膜有效阻隔风雨，高强度织物防风，适合上海本周湿冷天气日常通勤。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3111,7 +4450,7 @@
       ],
       "material_note": "采用羊毛混纺针织材质，兼具保暖性与一定骨感，定价亲民，性价比高。",
       "visual_note": "无领V区线条利落，搭配大贴袋与松弛廓形，呈现低调高级的静奢时髦感。",
-      "shanghai_advice": "羊毛混纺针织茄克厚度适中，契合11-22℃区间，单穿或内搭均可。",
+      "shanghai_advice": "羊毛混纺针织保暖性佳，适合4-8℃气温作为中层保暖，建议外搭防风大衣以抵御寒风。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3134,12 +4473,11 @@
         "都市机能"
       ],
       "metric_tags": [
-        "防水耐造",
-        "上海适穿"
+        "防水耐造"
       ],
       "material_note": "网眼鞋面搭配合成革与N-Lock支撑系统，层次丰富，大底耐磨抗造。",
       "visual_note": "1906A解构鞋型线条极具张力，海盐白与金属银蓝配色复古未来感十足。",
-      "shanghai_advice": "网眼鞋面透气性好，适合本周温和气温，搭配长袖上衣即可出门。",
+      "shanghai_advice": "网眼鞋面透气不保暖，本周上海低温多雨，脚部易受寒湿，建议搭配厚袜或选择保暖鞋款。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 17:12 (UTC+8)"
     },
@@ -3161,12 +4499,10 @@
         "复古运动",
         "松弛街头"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "美产992经典规格，优质皮革拼接透气网面，走线扎实且中底缓震配置成熟耐穿。",
       "visual_note": "黑、奶白与海军蓝撞色层次丰富，鞋楦饱满复古，轻松驾驭Clean Fit与街头造型。",
-      "shanghai_advice": "皮革拼接网面透气适中，适合本周气温，搭配休闲裤装即可出门。",
+      "shanghai_advice": "皮革拼接网面虽质感好但透气性强，4-8℃低温下保暖不足，建议搭配厚袜或换保暖鞋。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3194,7 +4530,7 @@
       ],
       "material_note": "采用麂皮与皮革拼接鞋面，搭配contaGRIP大底与infiniFOAM中底，800余元价位用料扎实。",
       "visual_note": "一脚蹬廓形结合粗犷锯齿大底，全黑配色低调百搭，兼具山系机能与极简慵懒感，鞋楦比例极佳。",
-      "shanghai_advice": "麂皮皮革拼接透气适中，适合本周温和气温，搭配卫衣或衬衫。",
+      "shanghai_advice": "麂皮皮革拼接防风，infiniFOAM中底提供基础保暖，适合上海本周低温天气日常穿着。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3217,12 +4553,11 @@
         "极简通勤"
       ],
       "metric_tags": [
-        "防水耐造",
-        "上海适穿"
+        "防水耐造"
       ],
       "material_note": "全鞋身采用头层皮革材质包裹，质感扎实且易打理，搭配经典可视Max Air气垫。",
       "visual_note": "经典AM90鞋型比例协调，纯黑配色极具整体感，无论是Clean Fit还是街头风都能轻松驾驭。",
-      "shanghai_advice": "全皮革鞋面质感扎实，适合本周温和气温，搭配牛仔裤或休闲裤。",
+      "shanghai_advice": "全皮革鞋面防风但无保暖内里，4-8℃低温下脚部易冷，建议搭配厚袜或选择保暖鞋款。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3244,12 +4579,10 @@
         "松弛街头",
         "复古运动"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "麂皮覆面搭配皮革内衬与氯丁橡胶鞋舌，多材质拼接工艺扎实，千元出头联名诚意较足。",
       "visual_note": "深浅灰与米白拼接层次感极强，圆润复古的滑板鞋轮廓自带松弛感，配色高级且百搭。",
-      "shanghai_advice": "麂皮覆面透气适中，适合本周温和气温，搭配休闲裤装即可出门。",
+      "shanghai_advice": "麂皮覆面虽防风但缺乏保暖内衬，上海本周低温多雨，脚部易湿冷，建议搭配厚袜。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3272,12 +4605,11 @@
         "松弛街头"
       ],
       "metric_tags": [
-        "防水耐造",
-        "上海适穿"
+        "防水耐造"
       ],
       "material_note": "采用全皮革鞋面配压印Swoosh与TPU鞋眼，用料比常规织物款扎实耐造，对得起1138元SP规格。",
       "visual_note": "全赤陶棕单色系一体感极强，经典AM90厚重鞋型配合可视气垫，复古质感浓郁但略挑裤装颜色。",
-      "shanghai_advice": "全皮革鞋面质感扎实，适合本周温和气温，搭配牛仔裤或休闲裤。",
+      "shanghai_advice": "全皮革鞋面防风但无保暖设计，4-8℃低温下脚部易受凉，建议搭配厚袜或换保暖鞋款。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3299,12 +4631,10 @@
         "老钱静奢",
         "复古运动"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "马毛与头层光面皮拼接鞋面，搭配全皮内衬与生胶大底，联名规格用料考究，高级质感拉满。",
       "visual_note": "经典修长德训鞋楦，全黑鞋身借由马毛与皮革形成克制而丰富的材质对比，生胶底点睛，极简百搭。",
-      "shanghai_advice": "马毛与光面皮拼接透气适中，适合本周气温，搭配休闲裤装即可。",
+      "shanghai_advice": "马毛皮革拼接质感高级但无保暖内里，上海本周低温多雨，脚部易冷，建议搭配厚袜。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3332,7 +4662,7 @@
       ],
       "material_note": "采用麂皮与皮革拼接鞋面，搭配Terrain contaGRIP防滑大底与infiniFOAM中底，用料扎实。",
       "visual_note": "经典雪地一脚蹬廓形，苦巧克力棕配黑色鞋领沉稳高级，后跟黄标点缀增添山系机能辨识度。",
-      "shanghai_advice": "麂皮皮革拼接透气适中，适合本周温和气温，搭配卫衣或衬衫。",
+      "shanghai_advice": "麂皮皮革拼接防风，infiniFOAM中底提供基础保暖，适合上海本周低温天气日常穿着。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3356,12 +4686,11 @@
       ],
       "metric_tags": [
         "天然面料",
-        "高性价比",
-        "上海适穿"
+        "高性价比"
       ],
       "material_note": "100%纯棉中磅牛仔布料，374元定价能买到全棉水洗丹宁，材质价值比在快时尚中表现优秀。",
       "visual_note": "复古褪色靛蓝水洗自然，猫须细节到位，宽松阔腿剪裁垂坠感良好，能轻松拉长下身比例。",
-      "shanghai_advice": "纯棉牛仔布料厚度适中，契合11-22℃区间，搭配卫衣或衬衫即可。",
+      "shanghai_advice": "纯棉牛仔布料透气不保暖，4-8℃低温下腿部易受凉，建议内搭保暖裤或选择加绒裤装。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3384,12 +4713,11 @@
         "复古运动"
       ],
       "metric_tags": [
-        "天然面料",
-        "上海适穿"
+        "天然面料"
       ],
       "material_note": "精选马毛与头层牛皮拼接鞋面，搭配全皮革内衬与生胶大底，用料考究且质感远超普通德训鞋。",
       "visual_note": "经典修长德训鞋楦比例，大地金棕与酒红内衬撞色高级克制，兼具复古韵味与静奢百搭属性。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "马毛牛皮拼接防风但无保暖内里，上海本周低温多雨，脚部易冷，建议搭配厚袜或换鞋。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3412,12 +4740,11 @@
         "复古运动"
       ],
       "metric_tags": [
-        "防水耐造",
-        "上海适穿"
+        "防水耐造"
       ],
       "material_note": "麂皮与帆布拼接鞋面搭配橡胶防撞鞋头、金属鞋眼扣及3D支撑底盘，整体做工扎实且耐造。",
       "visual_note": "低帮专业越野轮廓，黑棕与暗紫配色沉稳内敛，黄黑圆鞋带点缀恰到好处，都市机能感拉满。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "帆布拼接透气不保暖，4-8℃低温下脚部易冷，建议搭配厚袜或选择带防水保暖功能的鞋款。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3446,7 +4773,7 @@
       ],
       "material_note": "199元即可入手精纺美利奴羊毛材质，触感细腻亲肤且具备良好保暖度，材质性价比极高。",
       "visual_note": "藏青主色调搭配深灰门襟与下摆拼色，版型利落合身，视觉上干净儒雅，非常适合日常叠穿。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "精纺美利奴羊毛保暖细腻，适合4-8℃气温作为中层保暖，建议外搭防风外套以抵御寒风。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3468,12 +4795,10 @@
         "复古运动",
         "老钱静奢"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "美产顶级做工，网眼布鞋面搭配优质麂皮与合成革拼接，质感厚实，鞋楦饱满舒适度极高。",
       "visual_note": "美杜莎绿与可可棕的撞色复古高级，层叠鞋面线条流畅，兼具老钱腔调与日常Clean Fit百搭度。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "网眼布鞋面透气不保暖，本周上海低温多雨，脚部易受寒湿，建议搭配厚袜或选择保暖鞋款。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3495,12 +4820,10 @@
         "老钱静奢",
         "极简通勤"
       ],
-      "metric_tags": [
-        "上海适穿"
-      ],
+      "metric_tags": [],
       "material_note": "采用奢华的压纹鳄鱼皮皮革鞋面，内衬舒适织物，金色鞋带孔与鞋跟刺绣细节彰显高级工艺。",
       "visual_note": "纤薄修长的经典德训鞋型，深棕色压纹散发内敛奢华感，完美契合当下流行的高级复古风潮。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "鳄鱼纹皮革鞋面防风但无保暖内里，4-8℃低温下脚部易冷，建议搭配厚袜或换保暖鞋。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3528,7 +4851,7 @@
       ],
       "material_note": "搭载GORE-TEX防水薄膜与高强度织物合成鞋面，配合AGILE Chassis底盘系统，机能属性拉满。",
       "visual_note": "经典户外鞋型结构复杂富有层次，冷色调灰蓝色系极具现代都市机能感，辨识度与搭配度兼备。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "GORE-TEX防水膜有效阻隔风雨，高强度织物防风，适合上海本周湿冷天气日常通勤。",
       "ai_model": "gemini-3.5-flash-lite",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     },
@@ -3557,7 +4880,7 @@
       ],
       "material_note": "100%有机棉拉绒灯芯绒，天然材质触感柔软且保暖性佳，334元定价与用料匹配度高，质感扎实。",
       "visual_note": "深藏青色复古耐看，微宽松直筒版型修饰腿型，内藏式抽绳保持腰部整洁，日常Clean Fit极佳。",
-      "shanghai_advice": "薄外套配长袖，防水鞋履防雨，舒适出行不怕潮湿",
+      "shanghai_advice": "有机棉灯芯绒拉绒保暖性佳，适合4-8℃气温穿着，建议外搭防风外套以抵御上海寒风。",
       "ai_model": "gemini-4-hydrogen",
       "added_at": "2026-11-20 15:05 (UTC+8)"
     }
