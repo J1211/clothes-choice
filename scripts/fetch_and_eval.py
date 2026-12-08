@@ -23,7 +23,6 @@ DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 
-# 经探针实测验证后的多模态视觉主力轮询池
 VISION_POOL = [
     {"provider": "gemini", "model": "gemini-4-hydrogen", "reasoning": "low", "timeout": 115},
     {"provider": "gemini", "model": "gemini-3.8-flash", "reasoning": "low", "timeout": 75},
@@ -32,19 +31,17 @@ VISION_POOL = [
     {"provider": "gemini", "model": "gemma-4-31b-it", "reasoning": None, "timeout": 60},
 ]
 
-# 纯文本预处理 / 应急兜底 / 历史单品上海穿搭建议刷新池
 GROQ_POOL = [
     {"provider": "groq", "model": "openai/gpt-oss-120b", "timeout": 35},
     {"provider": "groq", "model": "qwen/qwen3.8-27b", "timeout": 35},
 ]
 
-VALID_CATEGORIES = ["外套大衣", "毛衣针织", "衬衫卫衣", "休闲裤装", "精选鞋履"]
 VALID_STYLES = ["老钱静奢", "极简通勤", "松弛街头", "都市机能", "复古运动", "质感基础"]
 VALID_METRICS = ["天然面料", "上海适穿", "防水耐造", "高性价比"]
 
-MAX_NEW_AI_ITEMS_PER_RUN = 40  # 每批5件最多8批，保护免费层高配额度
+MAX_NEW_AI_ITEMS_PER_RUN = 45
 BATCH_SIZE = 5
-MAX_STORED_ITEMS = 180
+MAX_STORED_ITEMS = 200
 
 EXCLUDE_KEYWORDS = [
     "women", "woman", "ladies", "lady", "female", "girl", "skirt", "dress",
@@ -55,7 +52,7 @@ EXCLUDE_KEYWORDS = [
     "bag", "tote", "backpack", "wallet", "belt", "cap", "hat", "beanie",
     "scarf", "glove", "sunglass", "perfume", "fragrance", "home",
     "女装", "女士", "裙", "胸罩", "文胸", "内裤", "袜", "靴", "凉鞋",
-    "拖鞋", "包", "帽", "围巾", "腰带", "香水", "童装", "家居",
+    "拖鞋", "包", "帽", "围巾", "腰带", "香水", "童装", "家居", "香氛",
 ]
 
 
@@ -84,8 +81,6 @@ def guess_apparel_category(text: str) -> str:
         return "毛衣针织"
     if any(k in t for k in ["trouser", "pant", "chino", "jean", "denim", "slack", "cargo", "jogger", "sweatpant", "裤", "牛仔"]):
         return "休闲裤装"
-    if any(k in t for k in ["shirt", "overshirt", "polo", "hoodie", "sweatshirt", "tee", "t-shirt", "fleece", "衬衫", "卫衣", "连帽", "打底", "t恤"]):
-        return "衬衫卫衣"
     return "衬衫卫衣"
 
 
@@ -94,6 +89,32 @@ def clean_html(raw: str) -> str:
         return ""
     text = BeautifulSoup(raw, "html.parser").get_text(" ")
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _format_inditex_comp(comps) -> str:
+    """兼容 Zara / Massimo Dutti 多层嵌套成分结构"""
+    parts = []
+    def walk(node):
+        if isinstance(node, list):
+            for el in node:
+                walk(el)
+        elif isinstance(node, dict):
+            name = node.get("description") or node.get("name") or ""
+            pct = node.get("percentage") or ""
+            if name and pct:
+                parts.append(f"{pct} {name}".strip())
+            for k in ("composition", "components", "areas", "parts"):
+                if k in node and isinstance(node[k], (list, dict)):
+                    walk(node[k])
+    walk(comps)
+    # 去重保序
+    seen = set()
+    uniq = []
+    for p in parts:
+        if p not in seen:
+            seen.add(p)
+            uniq.append(p)
+    return " / ".join(uniq)
 
 
 # ================= 1. 气象与实时汇率 =================
@@ -153,12 +174,12 @@ def fetch_fx_rates() -> dict:
         return {"USD_CNY": 7.25, "HKD_CNY": 0.93}
 
 
-# ================= 2. 10大品牌爬虫模块 =================
+# ================= 2. 品牌爬虫模块 =================
 
 def fetch_uniqlo_cn(limit=18) -> list[dict]:
     items = []
+    seen = set()
     url = "https://d.uniqlo.cn/p/hmall-sc-service/search/searchWithDescriptionAndConditions/zh_CN"
-    # 遍历优衣库男装常见类目分页
     for cat_url in ["/c/10101.html", "/c/men.html"]:
         payload = {
             "url": cat_url,
@@ -182,8 +203,9 @@ def fetch_uniqlo_cn(limit=18) -> list[dict]:
             for p in prod_list:
                 title = p.get("name") or p.get("fullName") or ""
                 code = p.get("productCode") or p.get("code") or ""
-                if not title or not code or is_excluded(title):
+                if not title or not code or code in seen or is_excluded(title):
                     continue
+                seen.add(code)
                 price = int(float(p.get("minPrice") or p.get("price") or 0))
                 if price <= 0:
                     continue
@@ -191,13 +213,11 @@ def fetch_uniqlo_cn(limit=18) -> list[dict]:
                 cover = f"https://www.uniqlo.cn{pic}" if pic.startswith("/") else pic
                 if not cover:
                     continue
-                # 尝试拉取优衣库详情页材质 JSON
                 mat_text = p.get("material") or p.get("description") or ""
                 try:
                     dr = cffi_requests.get(f"https://www.uniqlo.cn/data/products/spu/zh_CN/{code}.json", impersonate="chrome", timeout=10)
                     if dr.status_code == 200:
-                        dj = dr.json()
-                        summary = dj.get("summary", {})
+                        summary = dr.json().get("summary", {})
                         mat_text = summary.get("materialDescription") or summary.get("instruction") or mat_text
                 except Exception:
                     pass
@@ -221,24 +241,26 @@ def fetch_uniqlo_cn(limit=18) -> list[dict]:
     return items
 
 
-def _collect_inditex_leaf_cats(cats: list, target_cat_map: dict, out: list):
+def _collect_inditex_leaf_cats(cats: list, out: list):
     for c in cats:
         name = str(c.get("name", ""))
         if is_excluded(name):
             continue
         subs = c.get("subcategories", [])
         if subs:
-            _collect_inditex_leaf_cats(subs, target_cat_map, out)
+            _collect_inditex_leaf_cats(subs, out)
         else:
             cid = c.get("id")
             if cid:
                 mapped = guess_apparel_category(name)
                 if mapped != "精选鞋履":
-                    out.append((cid, name, mapped))
+                    out.append((c, name, mapped))
 
 
-def fetch_zara_cn(limit=18) -> list[dict]:
+def fetch_zara_cn(limit=16) -> list[dict]:
+    """已修复：改走 Zara ?ajax=true 列表 + ?ajax=true 详情拿 static.zara.cn 图与成分"""
     items = []
+    seen = set()
     try:
         r = cffi_requests.get("https://www.zara.cn/cn/zh/categories?ajax=true", impersonate="chrome", timeout=20)
         cats = r.json().get("categories", [])
@@ -246,94 +268,131 @@ def fetch_zara_cn(limit=18) -> list[dict]:
         if not men_root:
             return []
         leaf_cats = []
-        _collect_inditex_leaf_cats(men_root[0].get("subcategories", []), {}, leaf_cats)
+        _collect_inditex_leaf_cats(men_root[0].get("subcategories", []), leaf_cats)
 
-        seen_cats = set()
-        # 每类至多抽2个子分类避免请求过多
         cat_counts = {}
-        for cid, cname, mapped in leaf_cats:
-            if cid in seen_cats or cat_counts.get(mapped, 0) >= 2:
+        for cat_obj, cname, mapped in leaf_cats:
+            seo_cat = cat_obj.get("seo") or {}
+            kw_cat = seo_cat.get("keyword")
+            seo_cid = seo_cat.get("seoCategoryId")
+            if not kw_cat or not seo_cid:
                 continue
-            if any(k in cname for k in ["查看全部", "特惠", "新品"]) and cat_counts.get(mapped, 0) >= 1:
+            if any(k in cname for k in ["查看全部", "特惠", "折扣", "新品", "礼物"]):
                 continue
-            seen_cats.add(cid)
+            if cat_counts.get(mapped, 0) >= 2:
+                continue
             cat_counts[mapped] = cat_counts.get(mapped, 0) + 1
 
-            pr = cffi_requests.get(
-                f"https://www.zara.cn/itxrest/2/catalog/store/11716/category/{cid}/products?locale=zh_CN",
-                impersonate="chrome", timeout=20,
-            )
+            list_url = f"https://www.zara.cn/cn/zh/{kw_cat}-l{seo_cid}.html?ajax=true"
+            pr = cffi_requests.get(list_url, impersonate="chrome", timeout=20)
             if pr.status_code != 200:
                 continue
-            groups = pr.json().get("productGroups", [])
-            for g in groups:
+
+            comps_list = []
+            for g in pr.json().get("productGroups", []):
                 for el in g.get("elements", []):
-                    for comp in el.get("commercialComponents", []):
-                        title = comp.get("name") or ""
-                        pid = str(comp.get("id") or "")
-                        price_raw = comp.get("price") or 0
-                        if not title or not pid or price_raw <= 0 or is_excluded(title):
+                    if el.get("commercialComponents"):
+                        comps_list.extend(el["commercialComponents"])
+                    elif el.get("name") and el.get("price"):
+                        comps_list.append(el)
+
+            per_cat_taken = 0
+            for comp in comps_list:
+                if per_cat_taken >= 5:
+                    break
+                title = comp.get("name") or ""
+                pid = str(comp.get("id") or "")
+                price_raw = comp.get("price") or 0
+                if not title or not pid or pid in seen or price_raw <= 0 or is_excluded(title):
+                    continue
+                seen.add(pid)
+
+                p_seo = comp.get("seo") or {}
+                p_kw = p_seo.get("keyword")
+                p_seoid = p_seo.get("seoProductId")
+                if not p_kw or not p_seoid:
+                    continue
+                prod_url = f"https://www.zara.cn/cn/zh/{p_kw}-p{p_seoid}.html"
+
+                # 拉取单品详情 ?ajax=true 拿高清 xmedia 与精确成分
+                try:
+                    dr = cffi_requests.get(f"{prod_url}?ajax=true", impersonate="chrome", timeout=15)
+                    if dr.status_code != 200:
+                        continue
+                    dj = dr.json()
+                    c0 = (dj.get("product", {}).get("detail", {}).get("colors") or [{}])[0]
+                    xmedia = c0.get("xmedia", [])
+                    plain_imgs, full_imgs = [], []
+                    for xm in xmedia:
+                        u = xm.get("url") or ""
+                        if not u and xm.get("path") and xm.get("name"):
+                            u = f"https://static.zara.cn/photos///{xm['path']}/w/600/{xm['name']}.jpg?ts={xm.get('timestamp', '')}"
+                        u = u.replace("{width}", "600")
+                        if not u:
                             continue
-                        price = int(round(price_raw / 100))
-                        xmedia = comp.get("xmedia", [])
-                        plain_imgs, model_imgs = [], []
-                        for xm in xmedia:
-                            xm_url = xm.get("url") or ""
-                            if not xm_url and xm.get("path") and xm.get("name"):
-                                xm_url = f"https://static.zara.net/photos///{xm['path']}/w/563/{xm['name']}.jpg?ts={xm.get('timestamp', '')}"
-                            xm_url = xm_url.replace("{width}", "563")
-                            if not xm_url:
-                                continue
-                            if xm.get("kind") == "plain":
-                                plain_imgs.append(xm_url)
-                            else:
-                                model_imgs.append(xm_url)
-                        cover = plain_imgs[0] if plain_imgs else (model_imgs[0] if model_imgs else "")
-                        if not cover:
-                            continue
-                        model_img = model_imgs[0] if (plain_imgs and model_imgs) else (model_imgs[1] if len(model_imgs) > 1 else "")
+                        if xm.get("kind") == "plain":
+                            plain_imgs.append(u)
+                        else:
+                            full_imgs.append(u)
+                    cover = plain_imgs[0] if plain_imgs else (full_imgs[-1] if full_imgs else "")
+                    if not cover:
+                        continue
+                    model_img = full_imgs[0] if (full_imgs and full_imgs[0] != cover) else (full_imgs[1] if len(full_imgs) > 1 else "")
 
-                        seo = comp.get("seo", {})
-                        kw = seo.get("keyword", "")
-                        seo_pid = seo.get("seoProductId", "")
-                        prod_url = f"https://www.zara.cn/cn/zh/{kw}-p{seo_pid}.html" if kw and seo_pid else "https://www.zara.cn/cn/zh/man-l534.html"
+                    c_price = c0.get("price") or price_raw
+                    price = int(round(int(c_price) / 100))
+                    mat_raw = _format_inditex_comp(c0.get("composition", [])) or clean_html(c0.get("description") or comp.get("description") or "")
 
-                        # 拉取材质细节
-                        mat_raw = comp.get("description") or ""
-                        if kw and seo_pid and len(items) < limit:
-                            try:
-                                dr = cffi_requests.get(f"{prod_url}?ajax=true", impersonate="chrome", timeout=12)
-                                if dr.status_code == 200:
-                                    detail = dr.json().get("product", {}).get("detail", {})
-                                    comps = detail.get("colors", [{}])[0].get("composition", [])
-                                    if comps:
-                                        parts = [f"{c.get('description','')} {c.get('percentage','')}" for c in comps]
-                                        mat_raw = " / ".join(parts)
-                            except Exception:
-                                pass
-
-                        items.append({
-                            "id": make_item_id("Zara", pid, title),
-                            "brand": "Zara",
-                            "category": guess_apparel_category(f"{cname} {title}"),
-                            "title": title,
-                            "price_cny": price,
-                            "price_note": f"¥{price} (官网人民币)",
-                            "material_raw": clean_html(mat_raw)[:220] or "Zara 男装当季系列",
-                            "cover_img": cover,
-                            "model_img": model_img,
-                            "url": prod_url,
-                            "is_shoe": False,
-                        })
-                        if len(items) >= limit:
-                            return items
+                    per_cat_taken += 1
+                    items.append({
+                        "id": make_item_id("Zara", pid, title),
+                        "brand": "Zara",
+                        "category": guess_apparel_category(f"{cname} {title}"),
+                        "title": title,
+                        "price_cny": price,
+                        "price_note": f"¥{price} (官网人民币)",
+                        "material_raw": mat_raw[:220] or "Zara 中国官网男装",
+                        "cover_img": cover,
+                        "model_img": model_img,
+                        "url": prod_url,
+                        "is_shoe": False,
+                    })
+                    if len(items) >= limit:
+                        return items
+                    time.sleep(0.3)
+                except Exception as de:
+                    log(f"Zara 详情跳过 ({pid}): {de}")
     except Exception as e:
         log(f"Zara CN 抓取异常: {e}")
     return items
 
 
-def fetch_massimo_dutti_cn(limit=15) -> list[dict]:
+def _resolve_md_img(base_url: str, suffix: str, cdn_host_cache: list) -> str:
+    if not base_url:
+        return ""
+    if base_url.startswith("http"):
+        return base_url
+    clean_path = base_url if base_url.startswith("/") else f"/{base_url}"
+    # 首次探测 .cn 还是 .net 图床可连通
+    if not cdn_host_cache:
+        for host in ("https://static.massimodutti.cn/3/photos", "https://static.massimodutti.net/3/photos"):
+            test_u = f"{host}{clean_path}{suffix}"
+            try:
+                hr = cffi_requests.head(test_u, impersonate="chrome", timeout=8)
+                if hr.status_code == 200:
+                    cdn_host_cache.append(host)
+                    return test_u
+            except Exception:
+                continue
+        cdn_host_cache.append("https://static.massimodutti.cn/3/photos")
+    return f"{cdn_host_cache[0]}{clean_path}{suffix}"
+
+
+def fetch_massimo_dutti_cn(limit=16) -> list[dict]:
+    """已修复：改用 showProducts=true + products.values() 字典解析"""
     items = []
+    seen = set()
+    cdn_host_cache = []
     try:
         hr = cffi_requests.get("https://www.massimodutti.cn/cn/", impersonate="chrome", timeout=20)
         m_store = re.search(r"storeId['\":\s]+(\d{6,})", hr.text)
@@ -346,51 +405,69 @@ def fetch_massimo_dutti_cn(limit=15) -> list[dict]:
             impersonate="chrome", timeout=20,
         )
         cats = cr.json().get("categories", [])
-        men_root = [c for c in cats if any(k in str(c.get("name", "")).upper() for k in ("MEN", "男士", "男装"))]
+        men_root = [c for c in cats if any(k in str(c.get("name", "")).upper() for k in ("男", "MEN", "MAN"))]
         if not men_root:
             return []
         leaf_cats = []
-        _collect_inditex_leaf_cats(men_root[0].get("subcategories", []), {}, leaf_cats)
+        _collect_inditex_leaf_cats(men_root[0].get("subcategories", []), leaf_cats)
 
         cat_counts = {}
-        for cid, cname, mapped in leaf_cats:
+        for cat_obj, cname, mapped in leaf_cats:
+            cid = cat_obj.get("id")
+            if not cid or any(k in cname for k in ["全部", "特惠", "折扣", "新品"]):
+                continue
             if cat_counts.get(mapped, 0) >= 2:
                 continue
             cat_counts[mapped] = cat_counts.get(mapped, 0) + 1
+
             pr = cffi_requests.get(
-                f"https://www.massimodutti.cn/itxrest/3/catalog/store/{store_id}/{cat_id}/category/{cid}/product?languageId=-7&appId=1",
+                f"https://www.massimodutti.cn/itxrest/3/catalog/store/{store_id}/{cat_id}/category/{cid}/product?languageId=-7&appId=1&showProducts=true",
                 impersonate="chrome", timeout=20,
             )
             if pr.status_code != 200:
                 continue
-            prods = pr.json().get("products", [])
-            for p in prods:
+            prods_raw = pr.json().get("products", {})
+            prod_list = list(prods_raw.values()) if isinstance(prods_raw, dict) else (prods_raw or [])
+
+            per_cat_taken = 0
+            for p in prod_list:
+                if per_cat_taken >= 5:
+                    break
                 title = p.get("name") or ""
                 pid = str(p.get("id") or "")
-                if not title or not pid or is_excluded(title):
+                if not title or not pid or pid in seen or is_excluded(title):
                     continue
-                bundle_colors = p.get("bundleProductSummaries", [{}])
-                detail = (bundle_colors[0].get("detail") if bundle_colors else None) or p.get("detail") or {}
-                colors = detail.get("colors", [])
-                if not colors:
+                seen.add(pid)
+
+                b0 = (p.get("bundleProductSummaries") or [{}])[0]
+                detail = b0.get("detail") or p.get("detail") or {}
+                c0 = (detail.get("colors") or [{}])[0]
+                sizes = c0.get("sizes") or []
+                price_raw = sizes[0].get("price") if sizes else (p.get("price") or 0)
+                try:
+                    p_num = float(price_raw)
+                except Exception:
                     continue
-                c0 = colors[0]
-                sizes = c0.get("sizes", [])
-                price_raw = sizes[0].get("price") if sizes else 0
-                if not price_raw:
+                if p_num <= 0:
                     continue
-                price = int(round(int(price_raw) / 100))
+                price = int(round(p_num / 100)) if p_num >= 5000 else int(round(p_num))
 
                 img_obj = c0.get("image") or {}
                 base_url = img_obj.get("url") or ""
-                cover = f"https://static.massimodutti.net/3/photos/{base_url}_2_1_16.jpg" if base_url else ""
-                model_img = f"https://static.massimodutti.net/3/photos/{base_url}_1_1_16.jpg" if base_url else ""
-                if not cover:
+                if not base_url:
                     continue
+                cover = _resolve_md_img(base_url, "_2_1_16.jpg", cdn_host_cache)
+                model_img = _resolve_md_img(base_url, "_1_1_16.jpg", cdn_host_cache)
 
-                comps = detail.get("composition", []) or c0.get("composition", [])
-                mat_raw = " / ".join(f"{cp.get('composition', cp.get('description',''))}" for cp in comps) if comps else clean_html(p.get("longDescription") or p.get("description") or "")
+                mat_raw = (
+                    _format_inditex_comp(c0.get("composition") or detail.get("composition") or [])
+                    or clean_html(c0.get("longDescription") or detail.get("longDescription") or "")
+                )
 
+                p_slug = p.get("productUrl") or b0.get("productUrl")
+                prod_url = f"https://www.massimodutti.cn/cn/{p_slug}.html" if p_slug else f"https://www.massimodutti.cn/cn/p{pid}.html"
+
+                per_cat_taken += 1
                 items.append({
                     "id": make_item_id("Massimo Dutti", pid, title),
                     "brand": "Massimo Dutti",
@@ -398,10 +475,10 @@ def fetch_massimo_dutti_cn(limit=15) -> list[dict]:
                     "title": title,
                     "price_cny": price,
                     "price_note": f"¥{price} (官网人民币)",
-                    "material_raw": mat_raw[:220] or "Massimo Dutti 男装精选",
+                    "material_raw": mat_raw[:220] or "Massimo Dutti 中国官网男装",
                     "cover_img": cover,
                     "model_img": model_img,
-                    "url": f"https://www.massimodutti.cn/cn/p{pid}.html",
+                    "url": prod_url,
                     "is_shoe": False,
                 })
                 if len(items) >= limit:
@@ -411,85 +488,9 @@ def fetch_massimo_dutti_cn(limit=15) -> list[dict]:
     return items
 
 
-def _walk_for_cos_products(node, found: list):
-    if isinstance(node, dict):
-        # 识别 COS 商品对象特征
-        if ("title" in node or "name" in node) and ("price" in node or "whitePrice" in node) and ("images" in node or "defaultImage" in node or "image" in node):
-            found.append(node)
-        else:
-            for v in node.values():
-                _walk_for_cos_products(v, found)
-    elif isinstance(node, list):
-        for el in node:
-            _walk_for_cos_products(el, found)
-
-
-def fetch_cos_hk(fx: dict, limit=15) -> list[dict]:
-    items = []
-    try:
-        r = cffi_requests.get("https://www.cos.com/en-hk/men/view-all.html", impersonate="chrome", timeout=25)
-        if r.status_code != 200:
-            return []
-        soup = BeautifulSoup(r.text, "html.parser")
-        script = soup.find("script", id="official-site-state")
-        if not script or not script.string:
-            return []
-        state = json.loads(script.string)
-        raw_prods = []
-        _walk_for_cos_products(state, raw_prods)
-        seen = set()
-        for p in raw_prods:
-            title = str(p.get("title") or p.get("name") or "").strip()
-            pid = str(p.get("code") or p.get("id") or title)
-            if not title or pid in seen or is_excluded(title):
-                continue
-            seen.add(pid)
-            price_val = p.get("whitePrice") or p.get("price")
-            if isinstance(price_val, dict):
-                price_val = price_val.get("value") or price_val.get("amount")
-            try:
-                hkd = float(re.sub(r"[^\d.]", "", str(price_val)))
-            except Exception:
-                continue
-            if hkd <= 0:
-                continue
-            cny = int(round(hkd * fx["HKD_CNY"]))
-
-            imgs = []
-            if isinstance(p.get("images"), list):
-                for im in p["images"]:
-                    u = im.get("url") or im.get("src") if isinstance(im, dict) else str(im)
-                    if u:
-                        imgs.append(f"https:{u}" if u.startswith("//") else u)
-            elif p.get("defaultImage") or p.get("image"):
-                u = p.get("defaultImage") or p.get("image")
-                if isinstance(u, dict):
-                    u = u.get("url") or u.get("src")
-                if u:
-                    imgs.append(f"https:{u}" if str(u).startswith("//") else str(u))
-            if not imgs:
-                continue
-
-            slug = p.get("url") or p.get("link") or "/en-hk/men/view-all.html"
-            full_url = f"https://www.cos.com{slug}" if str(slug).startswith("/") else str(slug)
-            items.append({
-                "id": make_item_id("COS", pid, title),
-                "brand": "COS",
-                "category": guess_apparel_category(title),
-                "title": title,
-                "price_cny": cny,
-                "price_note": f"≈¥{cny} (HK${int(hkd)})",
-                "material_raw": clean_html(str(p.get("description") or p.get("material") or ""))[:220] or "COS HK 男装系列",
-                "cover_img": imgs[-1] if len(imgs) > 1 else imgs[0],
-                "model_img": imgs[0] if len(imgs) > 1 else "",
-                "url": full_url,
-                "is_shoe": False,
-            })
-            if len(items) >= limit:
-                break
-    except Exception as e:
-        log(f"COS HK 抓取异常: {e}")
-    return items
+def fetch_cos_hk_stub() -> list[dict]:
+    """COS HK 目前网页状态树为 {} 且接口受 Akamai 403 阻断，保留接口占位防报错"""
+    return []
 
 
 def fetch_shopify_apparel(brand: str, base_url: str, collection_urls: list[str], fx: dict, require_men_hint: bool, limit=15) -> list[dict]:
@@ -556,7 +557,6 @@ def fetch_shopify_apparel(brand: str, base_url: str, collection_urls: list[str],
 
 
 def fetch_sneakers_from_boutiques(fx: dict, limit_per_brand=10) -> list[dict]:
-    """从三大开放买手店批量聚合 New Balance / Adidas / Nike / Salomon 男士球鞋（严格过滤靴子）"""
     target_endpoints = [
         "https://kith.com/collections/mens-footwear/products.json?limit=250",
         "https://feature.com/collections/footwear/products.json?limit=250",
@@ -590,9 +590,7 @@ def fetch_sneakers_from_boutiques(fx: dict, limit_per_brand=10) -> list[dict]:
                     norm_brand = "Nike"
                 elif "salomon" in vendor:
                     norm_brand = "Salomon"
-                if not norm_brand:
-                    continue
-                if brand_counts[norm_brand] >= limit_per_brand:
+                if not norm_brand or brand_counts[norm_brand] >= limit_per_brand:
                     continue
 
                 if is_excluded(f"{title} {ptype} {tags}"):
@@ -612,7 +610,7 @@ def fetch_sneakers_from_boutiques(fx: dict, limit_per_brand=10) -> list[dict]:
                     usd = float(variants[0].get("price", 0))
                 except Exception:
                     continue
-                if usd < 55:  # 过滤鞋带/护理剂等配件
+                if usd < 55:
                     continue
                 cny = int(round(usd * fx["USD_CNY"]))
 
@@ -637,8 +635,6 @@ def fetch_sneakers_from_boutiques(fx: dict, limit_per_brand=10) -> list[dict]:
                 })
         except Exception as e:
             log(f"买手店鞋履抓取异常 ({url}): {e}")
-
-    log(f"鞋履聚合完成: {brand_counts}")
     return items
 
 
@@ -650,7 +646,6 @@ def local_prefilter(candidates: list[dict]) -> list[dict]:
         mat = it.get("material_raw", "").lower()
         price = it.get("price_cny", 0)
         if not it.get("is_shoe"):
-            # 拦截高价高化纤刺客（聚酯纤维/腈纶 >= 75% 且超过 ¥399 且非功能冲锋衣）
             m_poly = re.search(r"(\d{2,3})%\s*(polyester|聚酯纤维|涤纶|acrylic|腈纶)", mat)
             if m_poly and int(m_poly.group(1)) >= 75 and price >= 399:
                 if not any(k in it["title"].lower() for k in ["gore-tex", "waterproof", "shell", "防风", "防水", "冲锋"]):
@@ -659,7 +654,7 @@ def local_prefilter(candidates: list[dict]) -> list[dict]:
     return kept
 
 
-# ================= 4. 图文 Batching + 6 模型轮询池 =================
+# ================= 4. 图文 Batching + 多模型轮询 =================
 
 def download_thumb_b64(url: str) -> str | None:
     if not url:
@@ -689,21 +684,18 @@ def call_ai_batch(batch: list[dict], weather: dict) -> tuple[list[dict], str]:
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
 
-    # 准备缩略图
     thumbs = [download_thumb_b64(it["cover_img"]) for it in batch]
 
-    items_meta = []
-    for idx, it in enumerate(batch):
-        items_meta.append({
-            "idx": idx,
-            "id": it["id"],
-            "type": "鞋履" if it["is_shoe"] else "男装",
-            "brand": it["brand"],
-            "category": it["category"],
-            "title": it["title"],
-            "price_cny": it["price_cny"],
-            "material_raw": it["material_raw"],
-        })
+    items_meta = [{
+        "idx": idx,
+        "id": it["id"],
+        "type": "鞋履" if it["is_shoe"] else "男装",
+        "brand": it["brand"],
+        "category": it["category"],
+        "title": it["title"],
+        "price_cny": it["price_cny"],
+        "material_raw": it["material_raw"],
+    } for idx, it in enumerate(batch)]
 
     prompt_text = f"""你是一位理性、客观、眼光毒辣的男装与潮流鞋履买手顾问。
 请按顺序审阅我提供的 {len(batch)} 件单品图片与参数（图片顺序与 idx 0..{len(batch)-1} 一一对应）：
@@ -733,7 +725,6 @@ def call_ai_batch(batch: list[dict], weather: dict) -> tuple[list[dict], str]:
   }}
 ]"""
 
-    # 1. 优先轮询 Gemini 多模态视觉池
     if gemini_key:
         headers = {"Authorization": f"Bearer {gemini_key}", "Content-Type": "application/json"}
         content_parts = [{"type": "text", "text": prompt_text}]
@@ -754,34 +745,29 @@ def call_ai_batch(batch: list[dict], weather: dict) -> tuple[list[dict], str]:
             try:
                 r = requests.post(GEMINI_ENDPOINT, headers=headers, json=payload, timeout=cfg["timeout"])
                 if r.status_code == 200:
-                    msg = r.json()["choices"][0]["message"]
-                    raw_content = msg.get("content") or ""
+                    raw_content = r.json()["choices"][0]["message"].get("content") or ""
                     if raw_content:
-                        parsed = extract_json_array(raw_content)
-                        return parsed, cfg["model"]
+                        return extract_json_array(raw_content), cfg["model"]
                 else:
-                    log(f"模型 {cfg['model']} 返回 {r.status_code}，自动切换下一顺位...")
+                    log(f"模型 {cfg['model']} 返回 {r.status_code}，切换下一顺位...")
             except Exception as e:
-                log(f"模型 {cfg['model']} 异常 ({e})，自动切换下一顺位...")
+                log(f"模型 {cfg['model']} 异常 ({e})，切换下一顺位...")
             time.sleep(2.5)
 
-    # 2. 应急兜底：Groq 纯文本模型（自动剥离图片）
     if groq_key:
         headers = {"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"}
         for cfg in GROQ_POOL:
-            payload = {
-                "model": cfg["model"],
-                "messages": [{"role": "user", "content": prompt_text}],
-                "temperature": 0.2,
-                "max_tokens": 4096,
-            }
             try:
-                r = requests.post(GROQ_ENDPOINT, headers=headers, json=payload, timeout=cfg["timeout"])
+                r = requests.post(
+                    GROQ_ENDPOINT,
+                    headers=headers,
+                    json={"model": cfg["model"], "messages": [{"role": "user", "content": prompt_text}], "temperature": 0.2, "max_tokens": 4096},
+                    timeout=cfg["timeout"],
+                )
                 if r.status_code == 200:
                     raw_content = r.json()["choices"][0]["message"].get("content") or ""
                     if raw_content:
-                        parsed = extract_json_array(raw_content)
-                        return parsed, f"{cfg['model']} (纯文本兜底)"
+                        return extract_json_array(raw_content), f"{cfg['model']} (纯文本兜底)"
             except Exception as e:
                 log(f"Groq 模型 {cfg['model']} 异常: {e}")
             time.sleep(2.0)
@@ -790,13 +776,11 @@ def call_ai_batch(batch: list[dict], weather: dict) -> tuple[list[dict], str]:
 
 
 def refresh_cached_weather_advice(cached_items: list[dict], weather: dict):
-    """用极速免费 Groq 为历史保留单品刷新本周上海穿搭建议与'上海适穿'标签"""
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if not groq_key or not cached_items:
         return
     headers = {"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"}
 
-    # 分批每30条刷新一次
     for start in range(0, len(cached_items), 30):
         chunk = cached_items[start:start + 30]
         mini = [{"id": x["id"], "title": x.get("title_cn") or x["title"], "cat": x["category"], "mat": x.get("material_note", "")} for x in chunk]
@@ -831,13 +815,39 @@ def refresh_cached_weather_advice(cached_items: list[dict], weather: dict):
         time.sleep(1.5)
 
 
+def write_step_summary(brand_stats: dict, final_items: list[dict], weather: dict, used_models: set):
+    db_counts = {}
+    for it in final_items:
+        b = it.get("brand", "Unknown")
+        db_counts[b] = db_counts.get(b, 0) + 1
+
+    lines = [
+        f"## 🧥 SHAI 每日抓取与买手评审报告 ({NOW_STR})",
+        f"- **上海天气:** `{weather['summary']}`",
+        f"- **本轮调用模型:** `{', '.join(sorted(used_models)) or '仅缓存刷新'}`",
+        "",
+        "| 品牌 | 原始抓取 | 粗筛未入库新候选 | 本轮送审 AI | 本轮新入库(>=8.0) | 当前库内总计 |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    all_brands = ["Uniqlo", "Zara", "Massimo Dutti", "COS", "UR", "MUJI", "New Balance", "Adidas", "Nike", "Salomon"]
+    for b in all_brands:
+        st = brand_stats.get(b, {"raw": 0, "new": 0, "sent": 0, "kept": 0})
+        lines.append(f"| {b} | {st['raw']} | {st['new']} | {st['sent']} | {st['kept']} | **{db_counts.get(b, 0)}** |")
+
+    md = "\n".join(lines)
+    log("\n" + md)
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as f:
+            f.write(md + "\n")
+
+
 def main():
     log(f"=== 开始更新上海男装与鞋履精选库 | {NOW_STR} ===")
     weather = fetch_shanghai_weather()
     fx = fetch_fx_rates()
-    log(f"上海气象: {weather['summary']} | 汇率: 1 USD = ¥{fx['USD_CNY']}, 1 HKD = ¥{fx['HKD_CNY']}")
+    log(f"上海气象: {weather['summary']} | 汇率: 1 USD = ¥{fx['USD_CNY']}")
 
-    # 读取已有缓存
     existing_items = []
     if DATA_PATH.exists():
         try:
@@ -847,40 +857,48 @@ def main():
             existing_items = []
     existing_ids = {x["id"] for x in existing_items}
 
-    # 刷新已有单品的本周上海天气穿搭建议
     if existing_items:
         log(f"正在用 Groq 刷新 {len(existing_items)} 件历史精品的本周上海穿搭建议...")
         refresh_cached_weather_advice(existing_items, weather)
 
-    # 抓取全量10品牌新品
-    all_raw = []
-    all_raw.extend(fetch_uniqlo_cn(limit=18))
-    all_raw.extend(fetch_zara_cn(limit=18))
-    all_raw.extend(fetch_massimo_dutti_cn(limit=15))
-    all_raw.extend(fetch_cos_hk(fx, limit=15))
-    all_raw.extend(fetch_shopify_apparel(
-        "UR", "https://global.urbanrevivo.com",
-        ["https://global.urbanrevivo.com/collections/best-sellers-men-nv030700/products.json?limit=40"],
-        fx, require_men_hint=False, limit=15,
-    ))
-    all_raw.extend(fetch_shopify_apparel(
-        "MUJI", "https://www.muji.us",
-        ["https://www.muji.us/collections/apparel/products.json?limit=120"],
-        fx, require_men_hint=True, limit=15,
-    ))
-    all_raw.extend(fetch_sneakers_from_boutiques(fx, limit_per_brand=10))
+    # 分品牌抓取与统计
+    brand_raw_map = {
+        "Uniqlo": fetch_uniqlo_cn(limit=18),
+        "Zara": fetch_zara_cn(limit=16),
+        "Massimo Dutti": fetch_massimo_dutti_cn(limit=16),
+        "COS": fetch_cos_hk_stub(),
+        "UR": fetch_shopify_apparel(
+            "UR", "https://global.urbanrevivo.com",
+            ["https://global.urbanrevivo.com/collections/best-sellers-men-nv030700/products.json?limit=40"],
+            fx, require_men_hint=False, limit=15,
+        ),
+        "MUJI": fetch_shopify_apparel(
+            "MUJI", "https://www.muji.us",
+            ["https://www.muji.us/collections/apparel/products.json?limit=120"],
+            fx, require_men_hint=True, limit=15,
+        ),
+    }
+    sneaker_items = fetch_sneakers_from_boutiques(fx, limit_per_brand=10)
+    for sk in sneaker_items:
+        brand_raw_map.setdefault(sk["brand"], []).append(sk)
 
-    log(f"全平台共抓取原始候选 {len(all_raw)} 件，过滤已入库与化纤刺客...")
-    new_candidates = [x for x in local_prefilter(all_raw) if x["id"] not in existing_ids]
-    # 均衡截取不同品牌，避免单一品牌占满单次AI额度
-    by_brand = {}
-    for c in new_candidates:
-        by_brand.setdefault(c["brand"], []).append(c)
+    brand_stats = {}
+    by_brand_new = {}
+    for b in ["Uniqlo", "Zara", "Massimo Dutti", "COS", "UR", "MUJI", "New Balance", "Adidas", "Nike", "Salomon"]:
+        raw_list = brand_raw_map.get(b, [])
+        filtered = [x for x in local_prefilter(raw_list) if x["id"] not in existing_ids]
+        brand_stats[b] = {"raw": len(raw_list), "new": len(filtered), "sent": 0, "kept": 0}
+        if filtered:
+            by_brand_new[b] = filtered
+
+    # 均衡轮询抽取本轮送审队列（确保 Zara / MD 等刚修好的品牌优先均匀进队列）
     balanced = []
-    while len(balanced) < MAX_NEW_AI_ITEMS_PER_RUN and any(by_brand.values()):
-        for b in list(by_brand.keys()):
-            if by_brand[b]:
-                balanced.append(by_brand[b].pop(0))
+    while len(balanced) < MAX_NEW_AI_ITEMS_PER_RUN and any(by_brand_new.values()):
+        for b in list(by_brand_new.keys()):
+            if by_brand_new[b]:
+                item = by_brand_new[b].pop(0)
+                balanced.append(item)
+                brand_stats[b]["sent"] += 1
                 if len(balanced) >= MAX_NEW_AI_ITEMS_PER_RUN:
                     break
 
@@ -914,12 +932,10 @@ def main():
             item["ai_model"] = model_used
             item["added_at"] = NOW_STR
             newly_kept.append(item)
+            brand_stats[item["brand"]]["kept"] += 1
         time.sleep(3.5)
 
-    log(f"本轮 AI 严选 (>=8.0分) 新增入库: {len(newly_kept)} 件")
-
     merged = newly_kept + existing_items
-    # 按更新时间/评分排序并限制总库容
     final_items = merged[:MAX_STORED_ITEMS]
 
     out_payload = {
@@ -931,7 +947,7 @@ def main():
         "items": final_items,
     }
     DATA_PATH.write_text(json.dumps(out_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    log(f"已写入 {DATA_PATH}，当前总计精选单品 {len(final_items)} 件。")
+    write_step_summary(brand_stats, final_items, weather, used_models)
 
 
 if __name__ == "__main__":
