@@ -1,239 +1,203 @@
 import os
-import io
 import re
 import json
-import time
-import base64
 from datetime import datetime, timezone, timedelta
 
-import requests
+from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
-from PIL import Image
 
 UTC8 = timezone(timedelta(hours=8))
 NOW_STR = datetime.now(UTC8).strftime("%Y-%m-%d %H:%M:%S (UTC+8)")
-
-GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-
-VISION_MODELS_CHECK = [
-    "gemini-4-hydrogen",
-    "gemini-3.8-flash",
-    "gemini-3.5-flash-lite",
-]
 
 
 def clean_md(text: str) -> str:
     s = re.sub(r"<[^>]*>", " ", str(text))
     s = s.replace("<", "&lt;").replace(">", "&gt;")
     s = s.replace("|", "/").replace("\n", " ").replace("\r", " ")
-    return re.sub(r"\s+", " ", s).strip()[:160]
+    return re.sub(r"\s+", " ", s).strip()[:180]
 
 
-def inspect_uniqlo_sample():
-    url = "https://d.uniqlo.cn/p/hmall-sc-service/search/searchWithDescriptionAndConditions/zh_CN"
-    payload = {
-        "url": "/c/10101.html",
-        "pageInfo": {"page": 1, "pageSize": 3, "withSideBar": "Y"},
-        "belongTo": "pc", "rank": "overall", "priceRange": {"low": 0, "high": 0},
-        "color": [], "size": [], "season": [], "material": [], "sex": [], "identity": [],
-        "insiteDescription": "", "exist": [], "searchFlag": False, "description": "",
-    }
+def probe_zara():
+    rows = []
     try:
-        r = cffi_requests.post(url, json=payload, headers={"Content-Type": "application/json"}, impersonate="chrome", timeout=20)
-        j = r.json()
-        resp = j.get("resp", [])
-        # 找包含商品列表的元素
-        items = []
-        for elem in resp:
-            if isinstance(elem, list) and elem and isinstance(elem[0], dict) and ("productCode" in elem[0] or "name" in elem[0]):
-                items = elem
-                break
-        if items:
-            s = items[0]
-            keys = list(s.keys())[:12]
-            return f"200 | keys={keys} | sample_name={s.get('name')} | price={s.get('minPrice')} | mainPic={s.get('mainPic')}"
-        return f"200 | resp结构={[type(x).__name__ for x in resp]}"
+        # 1. 检测 Zara CN 首页实际 storeId
+        hr = cffi_requests.get("https://www.zara.cn/cn/zh/", impersonate="chrome", timeout=20)
+        m_store = re.search(r'"storeId"\s*:\s*(\d+)', hr.text) or re.search(r"storeId['\":\s]+(\d+)", hr.text)
+        real_store = m_store.group(1) if m_store else "未匹配(沿用11716)"
+        rows.append(("Zara 首页 storeId", f"HTTP {hr.status_code} | storeId={real_store}"))
+
+        # 2. 抓取男士子类目
+        cr = cffi_requests.get("https://www.zara.cn/cn/zh/categories?ajax=true", impersonate="chrome", timeout=20)
+        cats = cr.json().get("categories", [])
+        men = [c for c in cats if "男士" in str(c.get("name", ""))]
+        if not men:
+            rows.append(("Zara 男士类目", f"未找到男士，顶层={[c.get('name') for c in cats]}"))
+            return rows
+
+        # 找一个实际叶子子类目（外套/夹克/衬衫等）
+        target = None
+        def walk(nodes):
+            nonlocal target
+            for n in nodes:
+                subs = n.get("subcategories", [])
+                if subs:
+                    walk(subs)
+                elif not target and any(k in str(n.get("name", "")) for k in ("外套", "夹克", "衬衫", "针织", "毛衣", "裤")):
+                    target = n
+        walk(men[0].get("subcategories", []))
+
+        if not target:
+            rows.append(("Zara 叶子分类", f"未匹配到，男士一级={[c.get('name') for c in men[0].get('subcategories', [])[:10]]}"))
+            return rows
+
+        cid = target.get("id")
+        rcid = target.get("redirectCategoryId")
+        seo = target.get("seo", {})
+        rows.append(("Zara 测试目标分类", f"name={target.get('name')} | id={cid} | redirect={rcid} | seo_kw={seo.get('keyword')} | seo_id={seo.get('seoCategoryId')}"))
+
+        # 3. 对比测试两条 Zara 商品接口
+        use_store = real_store if real_store.isdigit() else "11716"
+        use_cid = rcid or cid
+        u1 = f"https://www.zara.cn/itxrest/2/catalog/store/{use_store}/category/{use_cid}/products?locale=zh_CN"
+        r1 = cffi_requests.get(u1, impersonate="chrome", timeout=20)
+        info1 = f"HTTP {r1.status_code}"
+        if r1.status_code == 200:
+            j1 = r1.json()
+            pg = j1.get("productGroups", [])
+            info1 += f" | keys={list(j1.keys())} | productGroups={len(pg)}"
+            if pg:
+                els = pg[0].get("elements", [])
+                info1 += f" | el0_keys={list(els[0].keys()) if els else 'empty'}"
+        else:
+            info1 += f" | {r1.text[:100]}"
+        rows.append(("Zara 接口A (itxrest)", info1))
+
+        if seo.get("keyword") and seo.get("seoCategoryId"):
+            u2 = f"https://www.zara.cn/cn/zh/{seo['keyword']}-l{seo['seoCategoryId']}.html?ajax=true"
+            r2 = cffi_requests.get(u2, impersonate="chrome", timeout=20)
+            info2 = f"HTTP {r2.status_code}"
+            if r2.status_code == 200:
+                j2 = r2.json()
+                pg2 = j2.get("productGroups", [])
+                info2 += f" | keys={list(j2.keys())[:6]} | productGroups={len(pg2)}"
+            rows.append(("Zara 接口B (?ajax=true)", info2))
     except Exception as e:
-        return f"ERR: {e}"
+        rows.append(("Zara 异常", str(e)))
+    return rows
 
 
-def inspect_zara_sample():
+def probe_massimo_dutti():
+    rows = []
     try:
-        r = cffi_requests.get("https://www.zara.cn/cn/zh/categories?ajax=true", impersonate="chrome", timeout=20)
-        cats = r.json().get("categories", [])
-        # 查找男装(MAN)下的子分类
-        man_cats = [c for c in cats if str(c.get("name", "")).upper() in ("MAN", "男装") or "man" in str(c.get("key", "")).lower()]
-        sub_id = None
-        if man_cats:
-            for sub in man_cats[0].get("subcategories", []):
-                if sub.get("subcategories"):
-                    sub_id = sub["subcategories"][0].get("id")
-                    break
-                elif sub.get("id"):
-                    sub_id = sub.get("id")
-                    break
-        if not sub_id:
-            return f"200 | top_cats={[c.get('name') for c in cats[:5]]}"
-        pr = cffi_requests.get(f"https://www.zara.cn/itxrest/2/catalog/store/11716/category/{sub_id}/products?locale=zh_CN", impersonate="chrome", timeout=20)
-        if pr.status_code != 200:
-            return f"分类={sub_id}, 商品接口={pr.status_code}"
-        pj = pr.json()
-        pg = pj.get("productGroups", [{}])[0].get("elements", [{}])[0].get("commercialComponents", [])
-        if pg:
-            item = pg[0]
-            return f"200 | 分类={sub_id}, 商品数={len(pg)} | name={item.get('name')} | price={item.get('price')} | xmedia_len={len(item.get('xmedia', []))}"
-        return f"200 | keys={list(pj.keys())}"
-    except Exception as e:
-        return f"ERR: {e}"
-
-
-def inspect_md_cn():
-    try:
-        r = cffi_requests.get("https://www.massimodutti.cn/cn/", impersonate="chrome", timeout=20)
-        m_store = re.search(r"storeId['\":\s]+(\d{6,})", r.text)
-        m_cat = re.search(r"catalogId['\":\s]+(\d{6,})", r.text)
-        store_id = m_store.group(1) if m_store else "34009471"
+        hr = cffi_requests.get("https://www.massimodutti.cn/cn/", impersonate="chrome", timeout=20)
+        m_store = re.search(r"storeId['\":\s]+(\d{6,})", hr.text)
+        m_cat = re.search(r"catalogId['\":\s]+(\d{6,})", hr.text)
+        store_id = m_store.group(1) if m_store else "35009478"
         cat_id = m_cat.group(1) if m_cat else "30359526"
+
         cr = cffi_requests.get(
             f"https://www.massimodutti.cn/itxrest/2/catalog/store/{store_id}/{cat_id}/category?languageId=-7&typeCatalog=1&appId=1",
-            impersonate="chrome", timeout=20
+            impersonate="chrome", timeout=20,
         )
-        return f"首页={r.status_code} | store={store_id}, cat={cat_id} | 类目API={cr.status_code} keys={list(cr.json().keys())[:4] if cr.status_code==200 else cr.text[:60]}"
-    except Exception as e:
-        return f"ERR: {e}"
+        cats = cr.json().get("categories", [])
+        top_names = [(c.get("id"), c.get("name"), len(c.get("subcategories", []))) for c in cats[:10]]
+        rows.append(("MD 顶层类目", f"HTTP {cr.status_code} | top={top_names}"))
 
+        # 找男装叶子分类
+        target = None
+        def walk(nodes):
+            nonlocal target
+            for n in nodes:
+                subs = n.get("subcategories", [])
+                if subs:
+                    walk(subs)
+                elif not target and any(k in str(n.get("name", "")) for k in ("外套", "大衣", "夹克", "针织", "毛衣", "衬衫", "裤")):
+                    target = n
+        for c in cats:
+            if any(k in str(c.get("name", "")).upper() for k in ("男", "MEN", "MAN")):
+                walk(c.get("subcategories", []))
+                break
 
-def inspect_cos_hk():
-    try:
-        r = cffi_requests.get("https://www.cos.com/en-hk/men/view-all.html", impersonate="chrome", timeout=20)
-        has_next = "__NEXT_DATA__" in r.text
-        has_prod = "product" in r.text.lower()
-        scripts = re.findall(r'<script[^>]*id="([^"]+)"', r.text)
-        return f"200 | len={len(r.text)} | __NEXT_DATA__={has_next} | script_ids={scripts[:6]} | has_product={has_prod}"
-    except Exception as e:
-        return f"ERR: {e}"
+        if not target:
+            rows.append(("MD 男装子类目", "未匹配到男装叶子分类"))
+            return rows
 
+        cid = target.get("id")
+        rows.append(("MD 测试目标分类", f"name={target.get('name')} | id={cid}"))
 
-def inspect_nike_cn():
-    try:
-        r = cffi_requests.get(
-            "https://api.nike.com/discover/product_wall/v1/marketplace/CN/language/zh-Hans/consumerChannelId/d9a5bc42-4b9c-4976-858a-f159cf99c647",
-            params={
-                "path": "/cn/w/mens-shoes-nik1zy7ok",
-                "attributeIds": "0f64ecc7-d624-4e91-b171-b83a03dd8550,16633190-45e5-4830-a068-232ac7aea82c",
-                "queryType": "PRODUCTS",
-                "anchor": 0,
-                "count": 24,
-            },
-            headers={"nike-api-caller-id": "nike:dotcom:browse:wall.client:2.0"},
-            impersonate="chrome",
-            timeout=20,
-        )
-        if r.status_code == 200:
-            j = r.json()
-            prods = j.get("productGroupings", [])
-            sample = ""
+        # 重点测试带 showProducts=true 的效果
+        u = f"https://www.massimodutti.cn/itxrest/3/catalog/store/{store_id}/{cat_id}/category/{cid}/product?languageId=-7&appId=1&showProducts=true"
+        pr = cffi_requests.get(u, impersonate="chrome", timeout=20)
+        if pr.status_code == 200:
+            pj = pr.json()
+            prods = pj.get("products", [])
+            sample_info = f"keys={list(pj.keys())} | products={len(prods)} | productIds={len(pj.get('productIds', []))}"
             if prods:
-                p0 = prods[0].get("products", [{}])[0]
-                sample = f"title={p0.get('copy', {}).get('title')}, price={p0.get('prices', {}).get('currentPrice')}"
-            return f"200 | groupings={len(prods)} | {sample}"
-        return f"{r.status_code} | {r.text[:100]}"
+                p0 = prods[0]
+                sample_info += f" | p0_keys={list(p0.keys())[:10]} | name={p0.get('name')}"
+            rows.append(("MD 商品API (+showProducts)", sample_info))
+        else:
+            rows.append(("MD 商品API (+showProducts)", f"HTTP {pr.status_code} | {pr.text[:100]}"))
     except Exception as e:
-        return f"ERR: {e}"
+        rows.append(("MD 异常", str(e)))
+    return rows
 
 
-def inspect_shopify_details(name: str, url: str):
+def probe_cos_hk():
+    rows = []
     try:
-        r = cffi_requests.get(url, impersonate="chrome", timeout=20)
-        if r.status_code != 200:
-            return f"{r.status_code} | {r.text[:80]}"
-        prods = r.json().get("products", [])
-        vendors = {}
-        for p in prods:
-            v = p.get("vendor", "unknown")
-            vendors[v] = vendors.get(v, 0) + 1
-        top_v = dict(sorted(vendors.items(), key=lambda x: -x[1])[:8])
-        sample = prods[0] if prods else {}
-        body_snip = re.sub(r"<[^>]+>", " ", sample.get("body_html", "") or "")[:60]
-        return f"200 | 数={len(prods)} | 品牌={top_v} | 样本描述={body_snip}"
+        r = cffi_requests.get("https://www.cos.com/en-hk/men/view-all.html", impersonate="chrome", timeout=25)
+        soup = BeautifulSoup(r.text, "html.parser")
+        script = soup.find("script", id="official-site-state")
+        if not script or not script.string:
+            rows.append(("COS state脚本", f"HTTP {r.status_code} | 未找到 official-site-state"))
+        else:
+            state = json.loads(script.string)
+            rows.append(("COS state 顶层keys", f"keys={list(state.keys())[:15]}"))
+
+            # 搜索 state 中所有包含商品价格(如 HK$ 或 price)的字典结构样本
+            hits = []
+            def scan(node, path="root"):
+                if len(hits) >= 3:
+                    return
+                if isinstance(node, dict):
+                    ks = set(node.keys())
+                    if any("price" in k.lower() for k in ks) and any(k in ks for k in ("name", "title", "productName", "code", "id", "articleCode")):
+                        hits.append((path, list(ks)[:14]))
+                        return
+                    for k, v in node.items():
+                        scan(v, f"{path}.{k}")
+                elif isinstance(node, list):
+                    for idx, el in enumerate(node[:5]):
+                        scan(el, f"{path}[{idx}]")
+            scan(state)
+            rows.append(("COS state 商品节点扫描", f"命中={hits}" if hits else "state内未直接扫描到商品价格节点"))
+
+        # 同时检查 HTML 里是否有商品卡片或 API 线索
+        articles = soup.select("article, [data-product-id], [class*='product-card'], a[href*='/product/']")
+        rows.append(("COS HTML DOM商品节点", f"匹配DOM节点数={len(articles)}"))
+        if articles:
+            a0 = articles[0]
+            rows.append(("COS DOM 样本", f"tag={a0.name} attrs={dict(list(a0.attrs.items())[:5])} text={a0.get_text(' ', strip=True)[:80]}"))
     except Exception as e:
-        return f"ERR: {e}"
-
-
-def inspect_vision_fix():
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return []
-    # 生成简单小图用于测试 thinking 参数修复
-    img = Image.new("RGB", (240, 240), color=(40, 50, 65))
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=85)
-    img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
-
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-    results = []
-    for m in VISION_MODELS_CHECK:
-        payload = {
-            "model": m,
-            "messages": [{
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": "返回JSON: {\"status\": \"ok\", \"color\": \"深灰\"}"},
-                    {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img_b64}"}},
-                ],
-            }],
-            "max_tokens": 2048,
-        }
-        if m in ("gemini-4-hydrogen", "gemini-3.8-flash"):
-            payload["reasoning_effort"] = "low"
-
-        t0 = time.time()
-        try:
-            r = requests.post(GEMINI_ENDPOINT, headers=headers, json=payload, timeout=60)
-            cost = round(time.time() - t0, 2)
-            if r.status_code == 200:
-                msg = r.json()["choices"][0]["message"]
-                content = msg.get("content") or f"[无content, keys={list(msg.keys())}]"
-                results.append((m, f"200 ({cost}s)", clean_md(content)))
-            else:
-                results.append((m, str(r.status_code), clean_md(r.text)))
-        except Exception as e:
-            results.append((m, "ERR", clean_md(str(e))))
-        time.sleep(2.5)
-    return results
+        rows.append(("COS 异常", str(e)))
+    return rows
 
 
 def main():
-    checks = [
-        ("Uniqlo CN 样本字段", inspect_uniqlo_sample()),
-        ("Zara CN 类目与商品样本", inspect_zara_sample()),
-        ("Massimo Dutti CN 店铺探测", inspect_md_cn()),
-        ("COS HK 页面结构", inspect_cos_hk()),
-        ("UR Global 男装集合", inspect_shopify_details("UR", "https://global.urbanrevivo.com/collections/best-sellers-men-nv030700/products.json?limit=20")),
-        ("MUJI US 男装集合", inspect_shopify_details("MUJI", "https://www.muji.us/collections/apparel/products.json?limit=50")),
-        ("Nike CN (count=24)", inspect_nike_cn()),
-        ("KITH 全量鞋履(250条)", inspect_shopify_details("KITH", "https://kith.com/collections/mens-footwear/products.json?limit=250")),
-        ("Feature 全量鞋履(250条)", inspect_shopify_details("Feature", "https://feature.com/collections/footwear/products.json?limit=250")),
-        ("ExtraButter 全量鞋履(250条)", inspect_shopify_details("EB", "https://extrabutterny.com/collections/footwear/products.json?limit=250")),
-    ]
-    v_checks = inspect_vision_fix()
+    all_rows = []
+    all_rows.extend(probe_zara())
+    all_rows.extend(probe_massimo_dutti())
+    all_rows.extend(probe_cos_hk())
 
     lines = [
-        f"## 🔬 三轮字段与 Hydrogen 修复探测 ({NOW_STR})",
+        f"## 🔍 Zara / Massimo Dutti / COS 三品牌专项诊断 ({NOW_STR})",
         "",
-        "| 检查项 | 结果详情 |",
+        "| 检查项 | 诊断结果 |",
         "| :--- | :--- |",
     ]
-    for k, v in checks:
-        lines.append(f"| {k} | {clean_md(v)} |")
-
-    lines += [
-        "",
-        "| 模型 (带低推理/2048Token) | 状态/耗时 | 输出内容 |",
-        "| :--- | :--- | :--- |",
-    ]
-    for m, st, info in v_checks:
-        lines.append(f"| `{m}` | `{st}` | {info} |")
+    for k, v in all_rows:
+        lines.append(f"| {clean_md(k)} | {clean_md(v)} |")
 
     md = "\n".join(lines)
     print(md, flush=True)
